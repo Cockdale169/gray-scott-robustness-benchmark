@@ -1,0 +1,12 @@
+# GrayScott-Bench — Reaction-Diffusion Robustness Benchmark
+# Python Environment Requirements
+# Verified on Python 3.13.5 (Linux, x86_64, 8 CPU cores)
+
+# Core numerical computing (required & pre-installed)
+numpy>=2.0.0
+scipy>=1.14.0
+Pillow>=10.0.0
+
+# Note: Visualization and statistical analysis modules are designed to work
+# with standard library + NumPy + SciPy + Pillow (and optionally matplotlib/pandas
+# if installed in external reproduction environments).

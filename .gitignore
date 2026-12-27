@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.DS_Store
+Thumbs.db
+manuscript/_manuscript_render.html
+*.aux
+*.bbl
+*.blg
+*.log
+*.out

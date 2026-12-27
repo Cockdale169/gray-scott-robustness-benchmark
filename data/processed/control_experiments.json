@@ -1,0 +1,2063 @@
+{
+  "control_A_long_horizon_T10000": {
+    "runs": [
+      {
+        "regime": "spots",
+        "N": 128,
+        "dt": 1.0,
+        "seed": 101,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.06809002455733595,
+          "area_fraction": 0.1689453125,
+          "characteristic_wavelength": 0.14312607510271988,
+          "perimeter_density": 7.697924649936229,
+          "euler_density": 25.92,
+          "final_dv_dt_l2": 0.00026900087093235486
+        },
+        "T10000": {
+          "mean_V": 0.11334849045671658,
+          "area_fraction": 0.239013671875,
+          "characteristic_wavelength": 0.13881166038740766,
+          "perimeter_density": 12.509594191491033,
+          "euler_density": 52.48,
+          "final_dv_dt_l2": 7.824619756940226e-07
+        },
+        "growth_ratio_area_10k_over_2k": 1.4147398843930636,
+        "growth_ratio_meanV_10k_over_2k": 1.6646857038694447
+      },
+      {
+        "regime": "spots",
+        "N": 256,
+        "dt": 0.5,
+        "seed": 101,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.07359888139501797,
+          "area_fraction": 0.204437255859375,
+          "characteristic_wavelength": 0.15339799771043527,
+          "perimeter_density": 8.633899075375075,
+          "euler_density": 27.04,
+          "final_dv_dt_l2": 0.0003126506724524002
+        },
+        "T10000": {
+          "mean_V": 0.11165006800653443,
+          "area_fraction": 0.29412841796875,
+          "characteristic_wavelength": 0.13091519205089372,
+          "perimeter_density": 13.982788300833812,
+          "euler_density": 53.28,
+          "final_dv_dt_l2": 1.166032464548654e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.438722197342887,
+        "growth_ratio_meanV_10k_over_2k": 1.5170076757999778
+      },
+      {
+        "regime": "spots",
+        "N": 128,
+        "dt": 1.0,
+        "seed": 202,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.06144885649345469,
+          "area_fraction": 0.15106201171875,
+          "characteristic_wavelength": 0.14563150584879095,
+          "perimeter_density": 6.92814962760789,
+          "euler_density": 23.04,
+          "final_dv_dt_l2": 0.000237436755689756
+        },
+        "T10000": {
+          "mean_V": 0.11334665560761295,
+          "area_fraction": 0.24066162109375,
+          "characteristic_wavelength": 0.13799943909273416,
+          "perimeter_density": 12.533295677715248,
+          "euler_density": 52.64,
+          "final_dv_dt_l2": 5.491771909266105e-06
+        },
+        "growth_ratio_area_10k_over_2k": 1.5931313131313132,
+        "growth_ratio_meanV_10k_over_2k": 1.8445689973040627
+      },
+      {
+        "regime": "spots",
+        "N": 256,
+        "dt": 0.5,
+        "seed": 202,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.06627916037831938,
+          "area_fraction": 0.184814453125,
+          "characteristic_wavelength": 0.15221809636791728,
+          "perimeter_density": 7.797147795647906,
+          "euler_density": 23.84,
+          "final_dv_dt_l2": 0.00027128285013508014
+        },
+        "T10000": {
+          "mean_V": 0.11060112736903271,
+          "area_fraction": 0.2927398681640625,
+          "characteristic_wavelength": 0.13177056960510505,
+          "perimeter_density": 13.748463903639692,
+          "euler_density": 51.84,
+          "final_dv_dt_l2": 1.5239013557944529e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.583966314398943,
+        "growth_ratio_meanV_10k_over_2k": 1.668716482492007
+      },
+      {
+        "regime": "spots",
+        "N": 128,
+        "dt": 1.0,
+        "seed": 303,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.058483951861567754,
+          "area_fraction": 0.14532470703125,
+          "characteristic_wavelength": 0.15287699799888585,
+          "perimeter_density": 6.609072858346776,
+          "euler_density": 21.44,
+          "final_dv_dt_l2": 0.0002518730830000769
+        },
+        "T10000": {
+          "mean_V": 0.1133756863829801,
+          "area_fraction": 0.2369384765625,
+          "characteristic_wavelength": 0.13267891087871514,
+          "perimeter_density": 12.502826613553022,
+          "euler_density": 53.28,
+          "final_dv_dt_l2": 7.1350822511368566e-06
+        },
+        "growth_ratio_area_10k_over_2k": 1.6304073918521629,
+        "growth_ratio_meanV_10k_over_2k": 1.9385777255843066
+      },
+      {
+        "regime": "spots",
+        "N": 256,
+        "dt": 0.5,
+        "seed": 303,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.06669394740956087,
+          "area_fraction": 0.1854705810546875,
+          "characteristic_wavelength": 0.1474332372016495,
+          "perimeter_density": 7.8098046201993405,
+          "euler_density": 24.48,
+          "final_dv_dt_l2": 0.00028838931878186924
+        },
+        "T10000": {
+          "mean_V": 0.11063489309303573,
+          "area_fraction": 0.2926788330078125,
+          "characteristic_wavelength": 0.1321218629264064,
+          "perimeter_density": 13.753162090565436,
+          "euler_density": 51.68,
+          "final_dv_dt_l2": 1.594952425232993e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.5780337309749075,
+        "growth_ratio_meanV_10k_over_2k": 1.6588445787087378
+      },
+      {
+        "regime": "labyrinth",
+        "N": 128,
+        "dt": 1.0,
+        "seed": 101,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.162199726034097,
+          "area_fraction": 0.50482177734375,
+          "characteristic_wavelength": 0.14436108849395887,
+          "perimeter_density": 15.048778997211187,
+          "euler_density": 0.48,
+          "final_dv_dt_l2": 0.00020747105088660695
+        },
+        "T10000": {
+          "mean_V": 0.16528738708546942,
+          "area_fraction": 0.50445556640625,
+          "characteristic_wavelength": 0.12961428195878918,
+          "perimeter_density": 15.497350572822063,
+          "euler_density": -2.4,
+          "final_dv_dt_l2": 1.0418276698143751e-05
+        },
+        "growth_ratio_area_10k_over_2k": 0.9992745738121146,
+        "growth_ratio_meanV_10k_over_2k": 1.0190361668719672
+      },
+      {
+        "regime": "labyrinth",
+        "N": 256,
+        "dt": 0.5,
+        "seed": 101,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.16148501386497727,
+          "area_fraction": 0.5224456787109375,
+          "characteristic_wavelength": 0.14634704155943537,
+          "perimeter_density": 14.89127569402009,
+          "euler_density": 0.64,
+          "final_dv_dt_l2": 0.00014007219995083278
+        },
+        "T10000": {
+          "mean_V": 0.1641615779130376,
+          "area_fraction": 0.5292816162109375,
+          "characteristic_wavelength": 0.1331248773985883,
+          "perimeter_density": 15.230757373862843,
+          "euler_density": -2.4,
+          "final_dv_dt_l2": 1.2570518893368248e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.013084494290137,
+        "growth_ratio_meanV_10k_over_2k": 1.0165746900223094
+      },
+      {
+        "regime": "labyrinth",
+        "N": 128,
+        "dt": 1.0,
+        "seed": 202,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.1530962662546798,
+          "area_fraction": 0.47698974609375,
+          "characteristic_wavelength": 0.1461489570504193,
+          "perimeter_density": 13.918419677847009,
+          "euler_density": 1.76,
+          "final_dv_dt_l2": 0.0003186958945298659
+        },
+        "T10000": {
+          "mean_V": 0.16494197826346807,
+          "area_fraction": 0.50372314453125,
+          "characteristic_wavelength": 0.13099657451753036,
+          "perimeter_density": 15.428866144682,
+          "euler_density": -2.56,
+          "final_dv_dt_l2": 1.1175288240142038e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.056046065259117,
+        "growth_ratio_meanV_10k_over_2k": 1.0773742710947802
+      },
+      {
+        "regime": "labyrinth",
+        "N": 256,
+        "dt": 0.5,
+        "seed": 202,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.15875273862139394,
+          "area_fraction": 0.5135040283203125,
+          "characteristic_wavelength": 0.1464260800679675,
+          "perimeter_density": 14.54716187907657,
+          "euler_density": 1.92,
+          "final_dv_dt_l2": 0.00032179036457572385
+        },
+        "T10000": {
+          "mean_V": 0.1640017347643751,
+          "area_fraction": 0.52813720703125,
+          "characteristic_wavelength": 0.13596309906788928,
+          "perimeter_density": 15.219353278133617,
+          "euler_density": -1.92,
+          "final_dv_dt_l2": 1.3382460329813208e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.0284967164888716,
+        "growth_ratio_meanV_10k_over_2k": 1.0330639722411301
+      },
+      {
+        "regime": "labyrinth",
+        "N": 128,
+        "dt": 1.0,
+        "seed": 303,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.15369940119413927,
+          "area_fraction": 0.4830322265625,
+          "characteristic_wavelength": 0.1415620564330595,
+          "perimeter_density": 13.776117349115024,
+          "euler_density": -1.28,
+          "final_dv_dt_l2": 0.0002965226762460986
+        },
+        "T10000": {
+          "mean_V": 0.16478723685160335,
+          "area_fraction": 0.4979248046875,
+          "characteristic_wavelength": 0.13228777039172251,
+          "perimeter_density": 15.408644426134126,
+          "euler_density": -1.6,
+          "final_dv_dt_l2": 1.1927412735583872e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.030831437958049,
+        "growth_ratio_meanV_10k_over_2k": 1.0721397453166321
+      },
+      {
+        "regime": "labyrinth",
+        "N": 256,
+        "dt": 0.5,
+        "seed": 303,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.15984145207939943,
+          "area_fraction": 0.51763916015625,
+          "characteristic_wavelength": 0.14677042763161766,
+          "perimeter_density": 14.725078106279406,
+          "euler_density": 1.6,
+          "final_dv_dt_l2": 0.00024408767605112202
+        },
+        "T10000": {
+          "mean_V": 0.1640664942136838,
+          "area_fraction": 0.5287017822265625,
+          "characteristic_wavelength": 0.13225272501507485,
+          "perimeter_density": 15.183913806315632,
+          "euler_density": -2.56,
+          "final_dv_dt_l2": 1.5353304277728163e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.02137130055418,
+        "growth_ratio_meanV_10k_over_2k": 1.0264327061555074
+      },
+      {
+        "regime": "coral",
+        "N": 128,
+        "dt": 1.0,
+        "seed": 101,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.06621592703969206,
+          "area_fraction": 0.18548583984375,
+          "characteristic_wavelength": 0.25646728074986125,
+          "perimeter_density": 4.29201466877274,
+          "euler_density": 0.0,
+          "final_dv_dt_l2": 0.0002207313069816028
+        },
+        "T10000": {
+          "mean_V": 0.1994020515220138,
+          "area_fraction": 0.52667236328125,
+          "characteristic_wavelength": 0.12653273696598066,
+          "perimeter_density": 13.945907462050382,
+          "euler_density": -10.72,
+          "final_dv_dt_l2": 3.5843427063744586e-05
+        },
+        "growth_ratio_area_10k_over_2k": 2.8394208621256993,
+        "growth_ratio_meanV_10k_over_2k": 3.011391072158296
+      },
+      {
+        "regime": "coral",
+        "N": 256,
+        "dt": 0.5,
+        "seed": 101,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.10050276391423424,
+          "area_fraction": 0.29559326171875,
+          "characteristic_wavelength": 0.3546051006143072,
+          "perimeter_density": 6.914605706350968,
+          "euler_density": -0.32,
+          "final_dv_dt_l2": 0.0002949503083317434
+        },
+        "T10000": {
+          "mean_V": 0.2024922247654783,
+          "area_fraction": 0.593475341796875,
+          "characteristic_wavelength": 0.13191634840604013,
+          "perimeter_density": 15.014158002953076,
+          "euler_density": -7.68,
+          "final_dv_dt_l2": 2.0517402826857314e-05
+        },
+        "growth_ratio_area_10k_over_2k": 2.0077431344208136,
+        "growth_ratio_meanV_10k_over_2k": 2.0147925975277508
+      },
+      {
+        "regime": "coral",
+        "N": 128,
+        "dt": 1.0,
+        "seed": 202,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.06317657692851641,
+          "area_fraction": 0.1768798828125,
+          "characteristic_wavelength": 0.20811851893290495,
+          "perimeter_density": 4.211164982942888,
+          "euler_density": -0.8,
+          "final_dv_dt_l2": 0.00019569482469793174
+        },
+        "T10000": {
+          "mean_V": 0.196736331069921,
+          "area_fraction": 0.52392578125,
+          "characteristic_wavelength": 0.1316686157347819,
+          "perimeter_density": 13.864534496261943,
+          "euler_density": -10.88,
+          "final_dv_dt_l2": 6.154575139708681e-05
+        },
+        "growth_ratio_area_10k_over_2k": 2.962042788129745,
+        "growth_ratio_meanV_10k_over_2k": 3.1140707622150208
+      },
+      {
+        "regime": "coral",
+        "N": 256,
+        "dt": 0.5,
+        "seed": 202,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.09602429916017238,
+          "area_fraction": 0.2818450927734375,
+          "characteristic_wavelength": 0.15013554413294078,
+          "perimeter_density": 6.724968272365363,
+          "euler_density": -0.64,
+          "final_dv_dt_l2": 0.00025672269023935116
+        },
+        "T10000": {
+          "mean_V": 0.20292270300593734,
+          "area_fraction": 0.5949554443359375,
+          "characteristic_wavelength": 0.13169040529560175,
+          "perimeter_density": 15.078977656013215,
+          "euler_density": -7.68,
+          "final_dv_dt_l2": 2.2803996440527947e-05
+        },
+        "growth_ratio_area_10k_over_2k": 2.110930648042878,
+        "growth_ratio_meanV_10k_over_2k": 2.1132432600987188
+      },
+      {
+        "regime": "coral",
+        "N": 128,
+        "dt": 1.0,
+        "seed": 303,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.0580031668307001,
+          "area_fraction": 0.15838623046875,
+          "characteristic_wavelength": 0.1781483384799559,
+          "perimeter_density": 3.8605302665994765,
+          "euler_density": -0.64,
+          "final_dv_dt_l2": 0.0001824262243981652
+        },
+        "T10000": {
+          "mean_V": 0.19699577117849001,
+          "area_fraction": 0.51409912109375,
+          "characteristic_wavelength": 0.14398990688956034,
+          "perimeter_density": 13.882093861274338,
+          "euler_density": -9.44,
+          "final_dv_dt_l2": 4.447280122219362e-05
+        },
+        "growth_ratio_area_10k_over_2k": 3.245857418111753,
+        "growth_ratio_meanV_10k_over_2k": 3.396293374006322
+      },
+      {
+        "regime": "coral",
+        "N": 256,
+        "dt": 0.5,
+        "seed": 303,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.08941011881497746,
+          "area_fraction": 0.26312255859375,
+          "characteristic_wavelength": 0.22642134219957516,
+          "perimeter_density": 6.144584007484516,
+          "euler_density": -0.96,
+          "final_dv_dt_l2": 0.0002575156191963181
+        },
+        "T10000": {
+          "mean_V": 0.2032040429391926,
+          "area_fraction": 0.59881591796875,
+          "characteristic_wavelength": 0.13377283349788804,
+          "perimeter_density": 14.898864316838608,
+          "euler_density": -9.44,
+          "final_dv_dt_l2": 2.0208967361010625e-05
+        },
+        "growth_ratio_area_10k_over_2k": 2.2758060774762234,
+        "growth_ratio_meanV_10k_over_2k": 2.27271863221317
+      },
+      {
+        "regime": "spots",
+        "N": 512,
+        "dt": 0.25329280648429586,
+        "seed": 101,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.074353493066392,
+          "area_fraction": 0.20763015747070312,
+          "characteristic_wavelength": 0.15533700027919778,
+          "perimeter_density": 8.732584353662391,
+          "euler_density": 26.4,
+          "final_dv_dt_l2": 0.00033605204079948113
+        },
+        "T10000": {
+          "mean_V": 0.10984768927463318,
+          "area_fraction": 0.2916259765625,
+          "characteristic_wavelength": 0.13404069732499901,
+          "perimeter_density": 13.659601392770208,
+          "euler_density": 50.88,
+          "final_dv_dt_l2": 1.211294008996911e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.4045453710338238,
+        "growth_ratio_meanV_10k_over_2k": 1.4773709310004786
+      },
+      {
+        "regime": "labyrinth",
+        "N": 512,
+        "dt": 0.25329280648429586,
+        "seed": 101,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.1606204813963944,
+          "area_fraction": 0.5226097106933594,
+          "characteristic_wavelength": 0.1469410323454321,
+          "perimeter_density": 14.598108103705687,
+          "euler_density": -0.48,
+          "final_dv_dt_l2": 0.00015843877650309991
+        },
+        "T10000": {
+          "mean_V": 0.1637498333695996,
+          "area_fraction": 0.5270195007324219,
+          "characteristic_wavelength": 0.1336791279069423,
+          "perimeter_density": 15.130267443572693,
+          "euler_density": -1.44,
+          "final_dv_dt_l2": 1.8519347809543522e-05
+        },
+        "growth_ratio_area_10k_over_2k": 1.0084380177957504,
+        "growth_ratio_meanV_10k_over_2k": 1.0194828949957029
+      },
+      {
+        "regime": "coral",
+        "N": 512,
+        "dt": 0.25329280648429586,
+        "seed": 101,
+        "status_T2000": "completed",
+        "status_T10000": "completed",
+        "T2000": {
+          "mean_V": 0.09019080206722588,
+          "area_fraction": 0.2645225524902344,
+          "characteristic_wavelength": 0.3526797637951759,
+          "perimeter_density": 6.199945617558633,
+          "euler_density": -0.32,
+          "final_dv_dt_l2": 0.00024587501562282606
+        },
+        "T10000": {
+          "mean_V": 0.20133231070704788,
+          "area_fraction": 0.5917091369628906,
+          "characteristic_wavelength": 0.13402987506157382,
+          "perimeter_density": 14.848917570457909,
+          "euler_density": -7.36,
+          "final_dv_dt_l2": 2.2516510747858096e-05
+        },
+        "growth_ratio_area_10k_over_2k": 2.236894856005653,
+        "growth_ratio_meanV_10k_over_2k": 2.2322931617459174
+      }
+    ],
+    "summary": {
+      "spots": {
+        "N128": {
+          "n_seeds": 3,
+          "T2000": {
+            "n": 3,
+            "mean_V_mean": 0.0626742776374528,
+            "mean_V_sd": 0.004918882077689407,
+            "area_fraction_mean": 0.15511067708333334,
+            "area_fraction_sd": 0.012319781617519367,
+            "characteristic_wavelength_mean": 0.1472115263167989,
+            "characteristic_wavelength_sd": 0.00506383973297304,
+            "perimeter_density_mean": 7.078382378630299,
+            "perimeter_density_sd": 0.5597561662203561,
+            "euler_density_mean": 23.46666666666667,
+            "euler_density_sd": 2.2702716430712284
+          },
+          "T10000": {
+            "n": 3,
+            "mean_V_mean": 0.1133569441491032,
+            "mean_V_sd": 1.6257157372377093e-05,
+            "area_fraction_mean": 0.23887125651041666,
+            "area_fraction_sd": 0.0018656534785957033,
+            "characteristic_wavelength_mean": 0.136496670119619,
+            "characteristic_wavelength_sd": 0.0033311244458906542,
+            "perimeter_density_mean": 12.515238827586435,
+            "perimeter_density_sd": 0.0159996064082087,
+            "euler_density_mean": 52.800000000000004,
+            "euler_density_sd": 0.42332020977033624
+          },
+          "growth_ratio_area_mean": 1.5460928631255133,
+          "growth_ratio_meanV_mean": 1.8159441422526046
+        },
+        "N256": {
+          "n_seeds": 3,
+          "T2000": {
+            "n": 3,
+            "mean_V_mean": 0.06885732972763274,
+            "mean_V_sd": 0.004111538183111553,
+            "area_fraction_mean": 0.1915740966796875,
+            "area_fraction_sd": 0.01114465226135446,
+            "characteristic_wavelength_mean": 0.15101644376000067,
+            "characteristic_wavelength_sd": 0.0031587289729220445,
+            "perimeter_density_mean": 8.08028383040744,
+            "perimeter_density_sd": 0.4794866300506843,
+            "euler_density_mean": 25.12,
+            "euler_density_sd": 1.6932808390813376
+          },
+          "T10000": {
+            "n": 3,
+            "mean_V_mean": 0.1109620294895343,
+            "mean_V_sd": 0.0005960979631622431,
+            "area_fraction_mean": 0.293182373046875,
+            "area_fraction_sd": 0.0008198671040044976,
+            "characteristic_wavelength_mean": 0.1316025415274684,
+            "characteristic_wavelength_sd": 0.0006206357439016386,
+            "perimeter_density_mean": 13.828138098346315,
+            "perimeter_density_sd": 0.13395160352592136,
+            "euler_density_mean": 52.26666666666667,
+            "euler_density_sd": 0.8812112875657763
+          },
+          "growth_ratio_area_mean": 1.5335740809055791,
+          "growth_ratio_meanV_mean": 1.6148562456669076
+        },
+        "N512": {
+          "n_seeds": 1,
+          "T2000": {
+            "n": 1,
+            "mean_V_mean": 0.074353493066392,
+            "mean_V_sd": 0.0,
+            "area_fraction_mean": 0.20763015747070312,
+            "area_fraction_sd": 0.0,
+            "characteristic_wavelength_mean": 0.15533700027919778,
+            "characteristic_wavelength_sd": 0.0,
+            "perimeter_density_mean": 8.732584353662391,
+            "perimeter_density_sd": 0.0,
+            "euler_density_mean": 26.4,
+            "euler_density_sd": 0.0
+          },
+          "T10000": {
+            "n": 1,
+            "mean_V_mean": 0.10984768927463318,
+            "mean_V_sd": 0.0,
+            "area_fraction_mean": 0.2916259765625,
+            "area_fraction_sd": 0.0,
+            "characteristic_wavelength_mean": 0.13404069732499901,
+            "characteristic_wavelength_sd": 0.0,
+            "perimeter_density_mean": 13.659601392770208,
+            "perimeter_density_sd": 0.0,
+            "euler_density_mean": 50.88,
+            "euler_density_sd": 0.0
+          },
+          "growth_ratio_area_mean": 1.4045453710338238,
+          "growth_ratio_meanV_mean": 1.4773709310004786
+        },
+        "T10000_meanV_rel_diff_N128_vs_N256_pct": 2.158319084993647,
+        "T10000_meanV_rel_diff_N256_vs_N512_pct": 1.0144411978618302
+      },
+      "labyrinth": {
+        "N128": {
+          "n_seeds": 3,
+          "T2000": {
+            "n": 3,
+            "mean_V_mean": 0.1563317978276387,
+            "mean_V_sd": 0.005090714980816631,
+            "area_fraction_mean": 0.48828125,
+            "area_fraction_sd": 0.014639661067142654,
+            "characteristic_wavelength_mean": 0.14402403399247923,
+            "characteristic_wavelength_sd": 0.0023119512583767237,
+            "perimeter_density_mean": 14.247772008057739,
+            "perimeter_density_sd": 0.6973317974215282,
+            "euler_density_mean": 0.32000000000000006,
+            "euler_density_sd": 1.526302722267113
+          },
+          "T10000": {
+            "n": 3,
+            "mean_V_mean": 0.16500553406684695,
+            "mean_V_sd": 0.00025606067487301095,
+            "area_fraction_mean": 0.5020345052083334,
+            "area_fraction_sd": 0.0035778959220396497,
+            "characteristic_wavelength_mean": 0.13096620895601402,
+            "characteristic_wavelength_sd": 0.001337002861160637,
+            "perimeter_density_mean": 15.444953714546061,
+            "perimeter_density_sd": 0.04648981117571621,
+            "euler_density_mean": -2.186666666666667,
+            "euler_density_sd": 0.5143280405862909
+          },
+          "growth_ratio_area_mean": 1.0287173590097602,
+          "growth_ratio_meanV_mean": 1.0561833944277932
+        },
+        "N256": {
+          "n_seeds": 3,
+          "T2000": {
+            "n": 3,
+            "mean_V_mean": 0.16002640152192354,
+            "mean_V_sd": 0.001375495083194436,
+            "area_fraction_mean": 0.5178629557291666,
+            "area_fraction_sd": 0.004475024164279326,
+            "characteristic_wavelength_mean": 0.1465145164196735,
+            "characteristic_wavelength_sd": 0.00022512148444070587,
+            "perimeter_density_mean": 14.721171893125357,
+            "perimeter_density_sd": 0.17209016033652033,
+            "euler_density_mean": 1.3866666666666667,
+            "euler_density_sd": 0.6661331198291625
+          },
+          "T10000": {
+            "n": 3,
+            "mean_V_mean": 0.16407660229703216,
+            "mean_V_sd": 8.039955258157834e-05,
+            "area_fraction_mean": 0.5287068684895834,
+            "area_fraction_sd": 0.0005722215438026533,
+            "characteristic_wavelength_mean": 0.13378023382718415,
+            "characteristic_wavelength_sd": 0.0019400613235993538,
+            "perimeter_density_mean": 15.21134148610403,
+            "perimeter_density_sd": 0.02442788496332747,
+            "euler_density_mean": -2.2933333333333334,
+            "euler_density_sd": 0.3330665599145813
+          },
+          "growth_ratio_area_mean": 1.020984170444396,
+          "growth_ratio_meanV_mean": 1.0253571228063156
+        },
+        "N512": {
+          "n_seeds": 1,
+          "T2000": {
+            "n": 1,
+            "mean_V_mean": 0.1606204813963944,
+            "mean_V_sd": 0.0,
+            "area_fraction_mean": 0.5226097106933594,
+            "area_fraction_sd": 0.0,
+            "characteristic_wavelength_mean": 0.1469410323454321,
+            "characteristic_wavelength_sd": 0.0,
+            "perimeter_density_mean": 14.598108103705687,
+            "perimeter_density_sd": 0.0,
+            "euler_density_mean": -0.48,
+            "euler_density_sd": 0.0
+          },
+          "T10000": {
+            "n": 1,
+            "mean_V_mean": 0.1637498333695996,
+            "mean_V_sd": 0.0,
+            "area_fraction_mean": 0.5270195007324219,
+            "area_fraction_sd": 0.0,
+            "characteristic_wavelength_mean": 0.1336791279069423,
+            "characteristic_wavelength_sd": 0.0,
+            "perimeter_density_mean": 15.130267443572693,
+            "perimeter_density_sd": 0.0,
+            "euler_density_mean": -1.44,
+            "euler_density_sd": 0.0
+          },
+          "growth_ratio_area_mean": 1.0084380177957504,
+          "growth_ratio_meanV_mean": 1.0194828949957029
+        },
+        "T10000_meanV_rel_diff_N128_vs_N256_pct": 0.5661573660168314,
+        "T10000_meanV_rel_diff_N256_vs_N512_pct": 0.19955374653420416
+      },
+      "coral": {
+        "N128": {
+          "n_seeds": 3,
+          "T2000": {
+            "n": 3,
+            "mean_V_mean": 0.06246522359963619,
+            "mean_V_sd": 0.004152333709070377,
+            "area_fraction_mean": 0.173583984375,
+            "area_fraction_sd": 0.013847180830484347,
+            "characteristic_wavelength_mean": 0.21424471272090737,
+            "characteristic_wavelength_sd": 0.03951723506668086,
+            "perimeter_density_mean": 4.121236639438369,
+            "perimeter_density_sd": 0.22936875888796385,
+            "euler_density_mean": -0.48,
+            "euler_density_sd": 0.4233202097703345
+          },
+          "T10000": {
+            "n": 3,
+            "mean_V_mean": 0.1977113845901416,
+            "mean_V_sd": 0.0014698956760185958,
+            "area_fraction_mean": 0.5215657552083334,
+            "area_fraction_sd": 0.006610514122546829,
+            "characteristic_wavelength_mean": 0.1340637531967743,
+            "characteristic_wavelength_sd": 0.00897166138636336,
+            "perimeter_density_mean": 13.897511939862222,
+            "perimeter_density_sd": 0.042821463669615825,
+            "euler_density_mean": -10.346666666666666,
+            "euler_density_sd": 0.7892612579706003
+          },
+          "growth_ratio_area_mean": 3.0157736894557323,
+          "growth_ratio_meanV_mean": 3.1739184027932126
+        },
+        "N256": {
+          "n_seeds": 3,
+          "T2000": {
+            "n": 3,
+            "mean_V_mean": 0.09531239396312803,
+            "mean_V_sd": 0.0055804839021092465,
+            "area_fraction_mean": 0.2801869710286458,
+            "area_fraction_sd": 0.016298732041124683,
+            "characteristic_wavelength_mean": 0.2437206623156077,
+            "characteristic_wavelength_sd": 0.10332666518996633,
+            "perimeter_density_mean": 6.594719328733615,
+            "perimeter_density_sd": 0.4011943976044327,
+            "euler_density_mean": -0.64,
+            "euler_density_sd": 0.32
+          },
+          "T10000": {
+            "n": 3,
+            "mean_V_mean": 0.20287299023686942,
+            "mean_V_sd": 0.0003585035532094353,
+            "area_fraction_mean": 0.5957489013671875,
+            "area_fraction_sd": 0.0027572847163885353,
+            "characteristic_wavelength_mean": 0.1324598623998433,
+            "characteristic_wavelength_sd": 0.0011426646054351387,
+            "perimeter_density_mean": 14.9973333252683,
+            "perimeter_density_sd": 0.09122777028709084,
+            "euler_density_mean": -8.266666666666666,
+            "euler_density_sd": 1.0161364737737413
+          },
+          "growth_ratio_area_mean": 2.1314932866466383,
+          "growth_ratio_meanV_mean": 2.1335848299465465
+        },
+        "N512": {
+          "n_seeds": 1,
+          "T2000": {
+            "n": 1,
+            "mean_V_mean": 0.09019080206722588,
+            "mean_V_sd": 0.0,
+            "area_fraction_mean": 0.2645225524902344,
+            "area_fraction_sd": 0.0,
+            "characteristic_wavelength_mean": 0.3526797637951759,
+            "characteristic_wavelength_sd": 0.0,
+            "perimeter_density_mean": 6.199945617558633,
+            "perimeter_density_sd": 0.0,
+            "euler_density_mean": -0.32,
+            "euler_density_sd": 0.0
+          },
+          "T10000": {
+            "n": 1,
+            "mean_V_mean": 0.20133231070704788,
+            "mean_V_sd": 0.0,
+            "area_fraction_mean": 0.5917091369628906,
+            "area_fraction_sd": 0.0,
+            "characteristic_wavelength_mean": 0.13402987506157382,
+            "characteristic_wavelength_sd": 0.0,
+            "perimeter_density_mean": 14.848917570457909,
+            "perimeter_density_sd": 0.0,
+            "euler_density_mean": -7.36,
+            "euler_density_sd": 0.0
+          },
+          "growth_ratio_area_mean": 2.236894856005653,
+          "growth_ratio_meanV_mean": 2.2322931617459174
+        },
+        "T10000_meanV_rel_diff_N128_vs_N256_pct": 2.5442547283900447,
+        "T10000_meanV_rel_diff_N256_vs_N512_pct": 0.765242063934452
+      }
+    }
+  },
+  "control_B_stencil_5pt_vs_9pt_coral": {
+    "summary": {
+      "N128": {
+        "5pt": {
+          "n": 5,
+          "area_fraction_mean": 0.17979736328125,
+          "area_fraction_sd": 0.01265544500263359,
+          "mean_V_mean": 0.06444785386587865,
+          "mean_V_sd": 0.003932249025890782,
+          "perimeter_density_mean": 4.254994050180341,
+          "perimeter_density_sd": 0.2355176781173311,
+          "characteristic_wavelength_mean": 0.22333991379527865,
+          "characteristic_wavelength_sd": 0.031444538057233705,
+          "fourfold_anisotropy_A4_mean": 0.3382962479526066,
+          "fourfold_anisotropy_A4_sd": 0.04431104912351819,
+          "abs_fourfold_anisotropy_mean": 0.3382962479526066,
+          "abs_fourfold_anisotropy_sd": 0.04431104912351819
+        },
+        "9pt_isotropic": {
+          "n": 5,
+          "area_fraction_mean": 0.1333740234375,
+          "area_fraction_sd": 0.005669275712826097,
+          "mean_V_mean": 0.04958919705786944,
+          "mean_V_sd": 0.0019363907717081326,
+          "perimeter_density_mean": 3.352956911194723,
+          "perimeter_density_sd": 0.11455029725425653,
+          "characteristic_wavelength_mean": 0.19660399264760284,
+          "characteristic_wavelength_sd": 0.015865872930906275,
+          "fourfold_anisotropy_A4_mean": 0.3517423842814523,
+          "fourfold_anisotropy_A4_sd": 0.036970630524398314,
+          "abs_fourfold_anisotropy_mean": 0.3517423842814523,
+          "abs_fourfold_anisotropy_sd": 0.036970630524398314
+        }
+      },
+      "N256": {
+        "5pt": {
+          "n": 5,
+          "area_fraction_mean": 0.2829345703125,
+          "area_fraction_sd": 0.012130250741089555,
+          "mean_V_mean": 0.09635820446754181,
+          "mean_V_sd": 0.004206145748544656,
+          "perimeter_density_mean": 6.653488690047169,
+          "perimeter_density_sd": 0.2981646914864211,
+          "characteristic_wavelength_mean": 0.21967183459910816,
+          "characteristic_wavelength_sd": 0.0801900220025164,
+          "fourfold_anisotropy_A4_mean": 0.06938969462842286,
+          "fourfold_anisotropy_A4_sd": 0.036082819727139864,
+          "abs_fourfold_anisotropy_mean": 0.06938969462842286,
+          "abs_fourfold_anisotropy_sd": 0.036082819727139864
+        },
+        "9pt_isotropic": {
+          "n": 5,
+          "area_fraction_mean": 0.276422119140625,
+          "area_fraction_sd": 0.00791160193524969,
+          "mean_V_mean": 0.09424518817012763,
+          "mean_V_sd": 0.0028340564058366617,
+          "perimeter_density_mean": 6.475879418514767,
+          "perimeter_density_sd": 0.21247794658265176,
+          "characteristic_wavelength_mean": 0.2281637440112178,
+          "characteristic_wavelength_sd": 0.07332511759611823,
+          "fourfold_anisotropy_A4_mean": -0.00013034769919612402,
+          "fourfold_anisotropy_A4_sd": 0.027179405048129514,
+          "abs_fourfold_anisotropy_mean": 0.021666058559256948,
+          "abs_fourfold_anisotropy_sd": 0.012327557749092322
+        }
+      }
+    },
+    "runs": [
+      {
+        "N": 128,
+        "stencil": "5pt",
+        "seed": 101,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.18560791015625,
+        "mean_V": 0.0662809663689862,
+        "perimeter_density": 4.303865411884847,
+        "characteristic_wavelength": 0.25641588142884264,
+        "fourfold_anisotropy_A4": 0.35569947637139515,
+        "abs_fourfold_anisotropy": 0.35569947637139515
+      },
+      {
+        "N": 128,
+        "stencil": "5pt",
+        "seed": 202,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.17718505859375,
+        "mean_V": 0.06324263421135219,
+        "perimeter_density": 4.214635985238324,
+        "characteristic_wavelength": 0.20814564080749942,
+        "fourfold_anisotropy_A4": 0.286449600477506,
+        "abs_fourfold_anisotropy": 0.286449600477506
+      },
+      {
+        "N": 128,
+        "stencil": "5pt",
+        "seed": 303,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.1588134765625,
+        "mean_V": 0.05808878438288792,
+        "perimeter_density": 3.8730998778244814,
+        "characteristic_wavelength": 0.17811108473409207,
+        "fourfold_anisotropy_A4": 0.40312871327868754,
+        "abs_fourfold_anisotropy": 0.40312871327868754
+      },
+      {
+        "N": 128,
+        "stencil": "5pt",
+        "seed": 404,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.1895751953125,
+        "mean_V": 0.06701635949689622,
+        "perimeter_density": 4.407718877327464,
+        "characteristic_wavelength": 0.22675262164826473,
+        "fourfold_anisotropy_A4": 0.33304992709383513,
+        "abs_fourfold_anisotropy": 0.33304992709383513
+      },
+      {
+        "N": 128,
+        "stencil": "5pt",
+        "seed": 505,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.18780517578125,
+        "mean_V": 0.06761052486927072,
+        "perimeter_density": 4.475650098626589,
+        "characteristic_wavelength": 0.24727434035769447,
+        "fourfold_anisotropy_A4": 0.3131535225416092,
+        "abs_fourfold_anisotropy": 0.3131535225416092
+      },
+      {
+        "N": 128,
+        "stencil": "9pt_isotropic",
+        "seed": 101,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.13360595703125,
+        "mean_V": 0.050115606874232804,
+        "perimeter_density": 3.373386489430174,
+        "characteristic_wavelength": 0.19574442828897276,
+        "fourfold_anisotropy_A4": 0.3610842575656397,
+        "abs_fourfold_anisotropy": 0.3610842575656397
+      },
+      {
+        "N": 128,
+        "stencil": "9pt_isotropic",
+        "seed": 202,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.13348388671875,
+        "mean_V": 0.04952310593867201,
+        "perimeter_density": 3.3687244274470567,
+        "characteristic_wavelength": 0.1923252172412876,
+        "fourfold_anisotropy_A4": 0.3347660752275379,
+        "abs_fourfold_anisotropy": 0.3347660752275379
+      },
+      {
+        "N": 128,
+        "stencil": "9pt_isotropic",
+        "seed": 303,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.124267578125,
+        "mean_V": 0.046465667041207435,
+        "perimeter_density": 3.162825247594794,
+        "characteristic_wavelength": 0.17777737272342986,
+        "fourfold_anisotropy_A4": 0.40997678746081034,
+        "abs_fourfold_anisotropy": 0.40997678746081034
+      },
+      {
+        "N": 128,
+        "stencil": "9pt_isotropic",
+        "seed": 404,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.1358642578125,
+        "mean_V": 0.050079917909486536,
+        "perimeter_density": 3.3862027771932963,
+        "characteristic_wavelength": 0.2217442774260129,
+        "fourfold_anisotropy_A4": 0.3409410273279983,
+        "abs_fourfold_anisotropy": 0.3409410273279983
+      },
+      {
+        "N": 128,
+        "stencil": "9pt_isotropic",
+        "seed": 505,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.1396484375,
+        "mean_V": 0.051761687525748376,
+        "perimeter_density": 3.4736456143082974,
+        "characteristic_wavelength": 0.19542866755831112,
+        "fourfold_anisotropy_A4": 0.31194377382527555,
+        "abs_fourfold_anisotropy": 0.31194377382527555
+      },
+      {
+        "N": 256,
+        "stencil": "5pt",
+        "seed": 101,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.29559326171875,
+        "mean_V": 0.10050276391423424,
+        "perimeter_density": 6.914605706350968,
+        "characteristic_wavelength": 0.3546051006143072,
+        "fourfold_anisotropy_A4": 0.08998481405230095,
+        "abs_fourfold_anisotropy": 0.08998481405230095
+      },
+      {
+        "N": 256,
+        "stencil": "5pt",
+        "seed": 202,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.2818450927734375,
+        "mean_V": 0.09602429916017238,
+        "perimeter_density": 6.724968272365363,
+        "characteristic_wavelength": 0.15013554413294078,
+        "fourfold_anisotropy_A4": 0.009593206586278607,
+        "abs_fourfold_anisotropy": 0.009593206586278607
+      },
+      {
+        "N": 256,
+        "stencil": "5pt",
+        "seed": 303,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.26312255859375,
+        "mean_V": 0.08941011881497746,
+        "perimeter_density": 6.144584007484516,
+        "characteristic_wavelength": 0.22642134219957516,
+        "fourfold_anisotropy_A4": 0.10153398065068688,
+        "abs_fourfold_anisotropy": 0.10153398065068688
+      },
+      {
+        "N": 256,
+        "stencil": "5pt",
+        "seed": 404,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.287628173828125,
+        "mean_V": 0.09830118616238936,
+        "perimeter_density": 6.804056912855596,
+        "characteristic_wavelength": 0.18755859160159344,
+        "fourfold_anisotropy_A4": 0.06425959110397983,
+        "abs_fourfold_anisotropy": 0.06425959110397983
+      },
+      {
+        "N": 256,
+        "stencil": "5pt",
+        "seed": 505,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.2864837646484375,
+        "mean_V": 0.09755265428593558,
+        "perimeter_density": 6.6792285511794,
+        "characteristic_wavelength": 0.1796385944471245,
+        "fourfold_anisotropy_A4": 0.08157688074886804,
+        "abs_fourfold_anisotropy": 0.08157688074886804
+      },
+      {
+        "N": 256,
+        "stencil": "9pt_isotropic",
+        "seed": 101,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.2853240966796875,
+        "mean_V": 0.09738052549610786,
+        "perimeter_density": 6.644903506473389,
+        "characteristic_wavelength": 0.35551762722211666,
+        "fourfold_anisotropy_A4": 0.012628209182894678,
+        "abs_fourfold_anisotropy": 0.012628209182894678
+      },
+      {
+        "N": 256,
+        "stencil": "9pt_isotropic",
+        "seed": 202,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.2786102294921875,
+        "mean_V": 0.09517378235545469,
+        "perimeter_density": 6.692317059672542,
+        "characteristic_wavelength": 0.1899284929071534,
+        "fourfold_anisotropy_A4": -0.034116787133322474,
+        "abs_fourfold_anisotropy": 0.034116787133322474
+      },
+      {
+        "N": 256,
+        "stencil": "9pt_isotropic",
+        "seed": 303,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.26434326171875,
+        "mean_V": 0.08990111426856379,
+        "perimeter_density": 6.169363795878077,
+        "characteristic_wavelength": 0.22557421099656952,
+        "fourfold_anisotropy_A4": 0.007054646425353486,
+        "abs_fourfold_anisotropy": 0.007054646425353486
+      },
+      {
+        "N": 256,
+        "stencil": "9pt_isotropic",
+        "seed": 404,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.2737579345703125,
+        "mean_V": 0.09326172529913027,
+        "perimeter_density": 6.372746937335193,
+        "characteristic_wavelength": 0.19102280900089938,
+        "fourfold_anisotropy_A4": 0.034156421541903896,
+        "abs_fourfold_anisotropy": 0.034156421541903896
+      },
+      {
+        "N": 256,
+        "stencil": "9pt_isotropic",
+        "seed": 505,
+        "dt": 0.5,
+        "status": "completed",
+        "area_fraction": 0.2800750732421875,
+        "mean_V": 0.09550879343138159,
+        "perimeter_density": 6.500065793214633,
+        "characteristic_wavelength": 0.17877557992935006,
+        "fourfold_anisotropy_A4": -0.02037422851281021,
+        "abs_fourfold_anisotropy": 0.02037422851281021
+      }
+    ]
+  },
+  "control_C_integrator_euler_rk2_rk4_coral_N128": {
+    "summary": {
+      "dt_4.057": {
+        "euler": {
+          "n": 5,
+          "area_fraction_mean": 0.043896484375,
+          "area_fraction_sd": 0.0024204883912944206,
+          "mean_V_mean": 0.018134529906986063,
+          "mean_V_sd": 0.0005989876113026885,
+          "perimeter_density_mean": 1.9536047062433917,
+          "perimeter_density_sd": 0.02370525887576163,
+          "final_dv_dt_l2_mean": 0.0014251070495890801,
+          "final_dv_dt_l2_sd": 1.9817005788412887e-05
+        },
+        "rk2": {
+          "n": 5,
+          "area_fraction_mean": 0.0438720703125,
+          "area_fraction_sd": 0.002335502099122999,
+          "mean_V_mean": 0.018150436391203763,
+          "mean_V_sd": 0.0006006998681662059,
+          "perimeter_density_mean": 1.957710356013531,
+          "perimeter_density_sd": 0.02538222542173713,
+          "final_dv_dt_l2_mean": 1.5302714342527097e-05,
+          "final_dv_dt_l2_sd": 2.2718396854689378e-05
+        },
+        "rk4": {
+          "n": 5,
+          "area_fraction_mean": 0.17994384765625,
+          "area_fraction_sd": 0.01268704952417436,
+          "mean_V_mean": 0.06451677365871152,
+          "mean_V_sd": 0.003930112533361874,
+          "perimeter_density_mean": 4.2657439396194325,
+          "perimeter_density_sd": 0.23456300791809193,
+          "final_dv_dt_l2_mean": 0.00029409127556319896,
+          "final_dv_dt_l2_sd": 2.997670830836288e-05
+        }
+      },
+      "dt_4.0541": {
+        "euler": {
+          "n": 5,
+          "area_fraction_mean": 0.043896484375,
+          "area_fraction_sd": 0.0024204883912944206,
+          "mean_V_mean": 0.018134529906986063,
+          "mean_V_sd": 0.0005989876113026885,
+          "perimeter_density_mean": 1.9536047062433917,
+          "perimeter_density_sd": 0.02370525887576163,
+          "final_dv_dt_l2_mean": 0.0014251070495890801,
+          "final_dv_dt_l2_sd": 1.9817005788412887e-05
+        },
+        "rk2": {
+          "n": 5,
+          "area_fraction_mean": 0.0438720703125,
+          "area_fraction_sd": 0.002335502099122999,
+          "mean_V_mean": 0.018150436391203763,
+          "mean_V_sd": 0.0006006998681662059,
+          "perimeter_density_mean": 1.957710356013531,
+          "perimeter_density_sd": 0.02538222542173713,
+          "final_dv_dt_l2_mean": 1.5302714342527097e-05,
+          "final_dv_dt_l2_sd": 2.2718396854689378e-05
+        },
+        "rk4": {
+          "n": 5,
+          "area_fraction_mean": 0.17994384765625,
+          "area_fraction_sd": 0.01268704952417436,
+          "mean_V_mean": 0.06451677365871152,
+          "mean_V_sd": 0.003930112533361874,
+          "perimeter_density_mean": 4.2657439396194325,
+          "perimeter_density_sd": 0.23456300791809193,
+          "final_dv_dt_l2_mean": 0.00029409127556319896,
+          "final_dv_dt_l2_sd": 2.997670830836288e-05
+        }
+      }
+    },
+    "runs": [
+      {
+        "integrator": "euler",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.04296875,
+        "mean_V": 0.01785469627233259,
+        "perimeter_density": 1.9223470033071244,
+        "final_dv_dt_l2": 0.0014191903453454969
+      },
+      {
+        "integrator": "euler",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.04266357421875,
+        "mean_V": 0.017842143811375825,
+        "perimeter_density": 1.9674189447639918,
+        "final_dv_dt_l2": 0.0014427401271251293
+      },
+      {
+        "integrator": "euler",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.04296875,
+        "mean_V": 0.01785309593951901,
+        "perimeter_density": 1.9370732188708266,
+        "final_dv_dt_l2": 0.0014162146566768987
+      },
+      {
+        "integrator": "euler",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 404,
+        "status": "completed",
+        "area_fraction": 0.0482177734375,
+        "mean_V": 0.019204699878188927,
+        "perimeter_density": 1.959881410329279,
+        "final_dv_dt_l2": 0.0013998009180995012
+      },
+      {
+        "integrator": "euler",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 505,
+        "status": "completed",
+        "area_fraction": 0.04266357421875,
+        "mean_V": 0.01791801363351396,
+        "perimeter_density": 1.9813029539457367,
+        "final_dv_dt_l2": 0.0014475892006983741
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.04278564453125,
+        "mean_V": 0.017847233510631288,
+        "perimeter_density": 1.9240825044548426,
+        "final_dv_dt_l2": 1.398464900003694e-05
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.0430908203125,
+        "mean_V": 0.017910217876139396,
+        "perimeter_density": 1.9775341867283802,
+        "final_dv_dt_l2": 6.500759249602318e-06
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.04290771484375,
+        "mean_V": 0.017854129808709325,
+        "perimeter_density": 1.9388087200185447,
+        "final_dv_dt_l2": 1.1918740376089448e-06
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 404,
+        "status": "completed",
+        "area_fraction": 0.04803466796875,
+        "mean_V": 0.01922350604284232,
+        "perimeter_density": 1.965087913772433,
+        "final_dv_dt_l2": 5.473670427084103e-05
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 505,
+        "status": "completed",
+        "area_fraction": 0.04254150390625,
+        "mean_V": 0.017917094717696473,
+        "perimeter_density": 1.9830384550934548,
+        "final_dv_dt_l2": 9.958515454624377e-08
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.1856689453125,
+        "mean_V": 0.06633940884578443,
+        "perimeter_density": 4.316435023109852,
+        "final_dv_dt_l2": 0.00029330733561330416
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.17742919921875,
+        "mean_V": 0.06329367684777579,
+        "perimeter_density": 4.22720559646333,
+        "final_dv_dt_l2": 0.00025042568511347407
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.15887451171875,
+        "mean_V": 0.05817024751041541,
+        "perimeter_density": 3.8839339879017687,
+        "final_dv_dt_l2": 0.00028432772768888047
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 404,
+        "status": "completed",
+        "area_fraction": 0.189697265625,
+        "mean_V": 0.06709629060028974,
+        "perimeter_density": 4.419569620439572,
+        "final_dv_dt_l2": 0.00032901631896212116
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.057,
+        "dt_actual": 4.056795131845842,
+        "seed": 505,
+        "status": "completed",
+        "area_fraction": 0.18804931640625,
+        "mean_V": 0.06768424448929222,
+        "perimeter_density": 4.481575470182641,
+        "final_dv_dt_l2": 0.000313379310438215
+      },
+      {
+        "integrator": "euler",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.04296875,
+        "mean_V": 0.01785469627233259,
+        "perimeter_density": 1.9223470033071244,
+        "final_dv_dt_l2": 0.0014191903453454969
+      },
+      {
+        "integrator": "euler",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.04266357421875,
+        "mean_V": 0.017842143811375825,
+        "perimeter_density": 1.9674189447639918,
+        "final_dv_dt_l2": 0.0014427401271251293
+      },
+      {
+        "integrator": "euler",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.04296875,
+        "mean_V": 0.01785309593951901,
+        "perimeter_density": 1.9370732188708266,
+        "final_dv_dt_l2": 0.0014162146566768987
+      },
+      {
+        "integrator": "euler",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 404,
+        "status": "completed",
+        "area_fraction": 0.0482177734375,
+        "mean_V": 0.019204699878188927,
+        "perimeter_density": 1.959881410329279,
+        "final_dv_dt_l2": 0.0013998009180995012
+      },
+      {
+        "integrator": "euler",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 505,
+        "status": "completed",
+        "area_fraction": 0.04266357421875,
+        "mean_V": 0.01791801363351396,
+        "perimeter_density": 1.9813029539457367,
+        "final_dv_dt_l2": 0.0014475892006983741
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.04278564453125,
+        "mean_V": 0.017847233510631288,
+        "perimeter_density": 1.9240825044548426,
+        "final_dv_dt_l2": 1.398464900003694e-05
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.0430908203125,
+        "mean_V": 0.017910217876139396,
+        "perimeter_density": 1.9775341867283802,
+        "final_dv_dt_l2": 6.500759249602318e-06
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.04290771484375,
+        "mean_V": 0.017854129808709325,
+        "perimeter_density": 1.9388087200185447,
+        "final_dv_dt_l2": 1.1918740376089448e-06
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 404,
+        "status": "completed",
+        "area_fraction": 0.04803466796875,
+        "mean_V": 0.01922350604284232,
+        "perimeter_density": 1.965087913772433,
+        "final_dv_dt_l2": 5.473670427084103e-05
+      },
+      {
+        "integrator": "rk2",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 505,
+        "status": "completed",
+        "area_fraction": 0.04254150390625,
+        "mean_V": 0.017917094717696473,
+        "perimeter_density": 1.9830384550934548,
+        "final_dv_dt_l2": 9.958515454624377e-08
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.1856689453125,
+        "mean_V": 0.06633940884578443,
+        "perimeter_density": 4.316435023109852,
+        "final_dv_dt_l2": 0.00029330733561330416
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.17742919921875,
+        "mean_V": 0.06329367684777579,
+        "perimeter_density": 4.22720559646333,
+        "final_dv_dt_l2": 0.00025042568511347407
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.15887451171875,
+        "mean_V": 0.05817024751041541,
+        "perimeter_density": 3.8839339879017687,
+        "final_dv_dt_l2": 0.00028432772768888047
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 404,
+        "status": "completed",
+        "area_fraction": 0.189697265625,
+        "mean_V": 0.06709629060028974,
+        "perimeter_density": 4.419569620439572,
+        "final_dv_dt_l2": 0.00032901631896212116
+      },
+      {
+        "integrator": "rk4",
+        "dt_requested": 4.0541,
+        "dt_actual": 4.056795131845842,
+        "seed": 505,
+        "status": "completed",
+        "area_fraction": 0.18804931640625,
+        "mean_V": 0.06768424448929222,
+        "perimeter_density": 4.481575470182641,
+        "final_dv_dt_l2": 0.000313379310438215
+      }
+    ]
+  },
+  "control_D_fixed_dt_025_spatial_refinement": {
+    "summary": {
+      "spots": {
+        "N128": {
+          "n": 3,
+          "area_fraction_mean": 0.15447998046875,
+          "area_fraction_sd": 0.012954559145544504,
+          "mean_V_mean": 0.06266016361835348,
+          "mean_V_sd": 0.005179701991315139,
+          "characteristic_wavelength_mean": 0.1468510956796649,
+          "characteristic_wavelength_sd": 0.006291403436074869,
+          "perimeter_density_mean": 7.05204504265879,
+          "perimeter_density_sd": 0.5900900766289424,
+          "euler_density_mean": 23.253333333333334,
+          "euler_density_sd": 2.000533262241179
+        },
+        "N256": {
+          "n": 3,
+          "area_fraction_mean": 0.190155029296875,
+          "area_fraction_sd": 0.011205614617377109,
+          "mean_V_mean": 0.06843494957873496,
+          "mean_V_sd": 0.004063383068656685,
+          "characteristic_wavelength_mean": 0.15081621797198141,
+          "characteristic_wavelength_sd": 0.003209489538600741,
+          "perimeter_density_mean": 8.030864621350643,
+          "perimeter_density_sd": 0.4802470979082187,
+          "euler_density_mean": 25.22666666666667,
+          "euler_density_sd": 1.9088565512718163
+        },
+        "N512": {
+          "n": 3,
+          "area_fraction_mean": 0.19002151489257812,
+          "area_fraction_sd": 0.015273469062227433,
+          "mean_V_mean": 0.06793542436293654,
+          "mean_V_sd": 0.005584478784648939,
+          "characteristic_wavelength_mean": 0.15219189795481064,
+          "characteristic_wavelength_sd": 0.0031102873585221232,
+          "perimeter_density_mean": 7.9366662479451735,
+          "perimeter_density_sd": 0.6924072353609096,
+          "euler_density_mean": 24.0,
+          "euler_density_sd": 2.092271492899523
+        }
+      },
+      "labyrinth": {
+        "N128": {
+          "n": 3,
+          "area_fraction_mean": 0.4890340169270833,
+          "area_fraction_sd": 0.014461897859537026,
+          "mean_V_mean": 0.1565660091786146,
+          "mean_V_sd": 0.004968603388182979,
+          "characteristic_wavelength_mean": 0.14372989867879737,
+          "characteristic_wavelength_sd": 0.0024075027001874564,
+          "perimeter_density_mean": 14.259961628848119,
+          "perimeter_density_sd": 0.7235907516985114,
+          "euler_density_mean": 0.05333333333333331,
+          "euler_density_sd": 1.283329004321703
+        },
+        "N256": {
+          "n": 3,
+          "area_fraction_mean": 0.5181223551432291,
+          "area_fraction_sd": 0.004822582065051453,
+          "mean_V_mean": 0.16002979836666664,
+          "mean_V_sd": 0.0013682136108332135,
+          "characteristic_wavelength_mean": 0.14640960447692555,
+          "characteristic_wavelength_sd": 0.000311646138633922,
+          "perimeter_density_mean": 14.72343626716866,
+          "perimeter_density_sd": 0.15129152882469757,
+          "euler_density_mean": 1.5466666666666669,
+          "euler_density_sd": 1.028656081172582
+        },
+        "N512": {
+          "n": 3,
+          "area_fraction_mean": 0.5180231730143229,
+          "area_fraction_sd": 0.004018276751738257,
+          "mean_V_mean": 0.1593969497370049,
+          "mean_V_sd": 0.0012345560935000848,
+          "characteristic_wavelength_mean": 0.147254917338108,
+          "characteristic_wavelength_sd": 0.0016820342029688717,
+          "perimeter_density_mean": 14.519621744331479,
+          "perimeter_density_sd": 0.1979026145497209,
+          "euler_density_mean": 0.32000000000000006,
+          "euler_density_sd": 0.8
+        }
+      },
+      "coral": {
+        "N128": {
+          "n": 3,
+          "area_fraction_mean": 0.17403157552083334,
+          "area_fraction_sd": 0.0136345398982613,
+          "mean_V_mean": 0.06258067280193735,
+          "mean_V_sd": 0.004142806593002436,
+          "characteristic_wavelength_mean": 0.21423996215604668,
+          "characteristic_wavelength_sd": 0.03954163786562327,
+          "perimeter_density_mean": 4.1363598748979635,
+          "perimeter_density_sd": 0.2279740463790083,
+          "euler_density_mean": -0.48,
+          "euler_density_sd": 0.4233202097703345
+        },
+        "N256": {
+          "n": 3,
+          "area_fraction_mean": 0.2801462809244792,
+          "area_fraction_sd": 0.016336344428963527,
+          "mean_V_mean": 0.09530551012147702,
+          "mean_V_sd": 0.005579344507370901,
+          "characteristic_wavelength_mean": 0.24371005597330322,
+          "characteristic_wavelength_sd": 0.10333719064041826,
+          "perimeter_density_mean": 6.595826702011775,
+          "perimeter_density_sd": 0.4016019082140381,
+          "euler_density_mean": -0.64,
+          "euler_density_sd": 0.32
+        },
+        "N512": {
+          "n": 3,
+          "area_fraction_mean": 0.25783411661783856,
+          "area_fraction_sd": 0.010034566293277767,
+          "mean_V_mean": 0.08780062124537223,
+          "mean_V_sd": 0.003597124651616369,
+          "characteristic_wavelength_mean": 0.24414908941168498,
+          "characteristic_wavelength_sd": 0.09405626275872558,
+          "perimeter_density_mean": 6.092623215840671,
+          "perimeter_density_sd": 0.26514314164364466,
+          "euler_density_mean": -0.64,
+          "euler_density_sd": 0.32
+        }
+      }
+    },
+    "runs": [
+      {
+        "regime": "spots",
+        "N": 128,
+        "dt": 0.25,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.16912841796875,
+        "mean_V": 0.06836150396557807,
+        "characteristic_wavelength": 0.14057014018691807,
+        "perimeter_density": 7.697380208476191,
+        "euler_density": 25.28,
+        "fourfold_anisotropy_A4": 0.08090757439443237
+      },
+      {
+        "regime": "spots",
+        "N": 128,
+        "dt": 0.25,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.1497802734375,
+        "mean_V": 0.061374853276430386,
+        "characteristic_wavelength": 0.14683025158714638,
+        "perimeter_density": 6.918753253756401,
+        "euler_density": 23.2,
+        "fourfold_anisotropy_A4": 0.08024172945884893
+      },
+      {
+        "regime": "spots",
+        "N": 128,
+        "dt": 0.25,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.14453125,
+        "mean_V": 0.05824413361305204,
+        "characteristic_wavelength": 0.1531528952649302,
+        "perimeter_density": 6.540001665743776,
+        "euler_density": 21.28,
+        "fourfold_anisotropy_A4": 0.1105739533797118
+      },
+      {
+        "regime": "spots",
+        "N": 256,
+        "dt": 0.25,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.2030487060546875,
+        "mean_V": 0.07309309242307682,
+        "characteristic_wavelength": 0.15355964857290227,
+        "perimeter_density": 8.581017378753476,
+        "euler_density": 27.36,
+        "fourfold_anisotropy_A4": 0.004060995604191724
+      },
+      {
+        "regime": "spots",
+        "N": 256,
+        "dt": 0.25,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.182769775390625,
+        "mean_V": 0.06561868118004852,
+        "characteristic_wavelength": 0.15160228266536557,
+        "perimeter_density": 7.695487059486611,
+        "euler_density": 23.68,
+        "fourfold_anisotropy_A4": 0.0431898129042341
+      },
+      {
+        "regime": "spots",
+        "N": 256,
+        "dt": 0.25,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.1846466064453125,
+        "mean_V": 0.06659307513307955,
+        "characteristic_wavelength": 0.14728672267767642,
+        "perimeter_density": 7.816089425811843,
+        "euler_density": 24.64,
+        "fourfold_anisotropy_A4": 0.050290091534139866
+      },
+      {
+        "regime": "spots",
+        "N": 512,
+        "dt": 0.25,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.20756912231445312,
+        "mean_V": 0.07434768733924646,
+        "characteristic_wavelength": 0.15534551903660548,
+        "perimeter_density": 8.733197945977544,
+        "euler_density": 26.4,
+        "fourfold_anisotropy_A4": 0.005067613887721285
+      },
+      {
+        "regime": "spots",
+        "N": 512,
+        "dt": 0.25,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.18277740478515625,
+        "mean_V": 0.06531968760559968,
+        "characteristic_wavelength": 0.14912683575275948,
+        "perimeter_density": 7.5982395174250925,
+        "euler_density": 23.04,
+        "fourfold_anisotropy_A4": 0.01407035930663594
+      },
+      {
+        "regime": "spots",
+        "N": 512,
+        "dt": 0.25,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.179718017578125,
+        "mean_V": 0.06413889814396345,
+        "characteristic_wavelength": 0.15210333907506696,
+        "perimeter_density": 7.478561280432887,
+        "euler_density": 22.56,
+        "fourfold_anisotropy_A4": 0.04962152279694104
+      },
+      {
+        "regime": "labyrinth",
+        "N": 128,
+        "dt": 0.25,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.50531005859375,
+        "mean_V": 0.16228878897152252,
+        "characteristic_wavelength": 0.1435233083204489,
+        "perimeter_density": 15.08894220014682,
+        "euler_density": 0.16,
+        "fourfold_anisotropy_A4": 0.12680900968770598
+      },
+      {
+        "regime": "labyrinth",
+        "N": 128,
+        "dt": 0.25,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.4776611328125,
+        "mean_V": 0.15335196759780786,
+        "characteristic_wavelength": 0.14623403945260863,
+        "perimeter_density": 13.935898027593248,
+        "euler_density": 1.28,
+        "fourfold_anisotropy_A4": 0.055211980161350496
+      },
+      {
+        "regime": "labyrinth",
+        "N": 128,
+        "dt": 0.25,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.484130859375,
+        "mean_V": 0.15405727096651337,
+        "characteristic_wavelength": 0.1414323482633346,
+        "perimeter_density": 13.755044658804293,
+        "euler_density": -1.28,
+        "fourfold_anisotropy_A4": 0.1936365329533419
+      },
+      {
+        "regime": "labyrinth",
+        "N": 256,
+        "dt": 0.25,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.5229949951171875,
+        "mean_V": 0.1614626434709721,
+        "characteristic_wavelength": 0.14631767218596164,
+        "perimeter_density": 14.872482946317113,
+        "euler_density": 0.8,
+        "fourfold_anisotropy_A4": 0.0309098616735757
+      },
+      {
+        "regime": "labyrinth",
+        "N": 256,
+        "dt": 0.25,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.5133514404296875,
+        "mean_V": 0.15873698647980156,
+        "characteristic_wavelength": 0.14615426570022066,
+        "perimeter_density": 14.569995614726928,
+        "euler_density": 2.72,
+        "fourfold_anisotropy_A4": 0.12871453688603665
+      },
+      {
+        "regime": "labyrinth",
+        "N": 256,
+        "dt": 0.25,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.5180206298828125,
+        "mean_V": 0.15988976514922626,
+        "characteristic_wavelength": 0.14675687554459438,
+        "perimeter_density": 14.727830240461943,
+        "euler_density": 1.12,
+        "fourfold_anisotropy_A4": 0.009898059969051678
+      },
+      {
+        "regime": "labyrinth",
+        "N": 512,
+        "dt": 0.25,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.5225944519042969,
+        "mean_V": 0.1606200224494902,
+        "characteristic_wavelength": 0.14694087861818728,
+        "perimeter_density": 14.598108103705687,
+        "euler_density": -0.48,
+        "fourfold_anisotropy_A4": 0.0608112590474455
+      },
+      {
+        "regime": "labyrinth",
+        "N": 512,
+        "dt": 0.25,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.5150489807128906,
+        "mean_V": 0.15815122208235255,
+        "characteristic_wavelength": 0.1490718384487,
+        "perimeter_density": 14.294514734409029,
+        "euler_density": 0.32,
+        "fourfold_anisotropy_A4": 0.08284458202253725
+      },
+      {
+        "regime": "labyrinth",
+        "N": 512,
+        "dt": 0.25,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.5164260864257812,
+        "mean_V": 0.159419604679172,
+        "characteristic_wavelength": 0.1457520349474367,
+        "perimeter_density": 14.666242394879713,
+        "euler_density": 1.12,
+        "fourfold_anisotropy_A4": 0.046607380391166894
+      },
+      {
+        "regime": "coral",
+        "N": 128,
+        "dt": 0.25,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.18572998046875,
+        "mean_V": 0.06633191652292371,
+        "characteristic_wavelength": 0.25646937021003763,
+        "perimeter_density": 4.306319781145464,
+        "euler_density": 0.0,
+        "fourfold_anisotropy_A4": 0.35505043790722896
+      },
+      {
+        "regime": "coral",
+        "N": 128,
+        "dt": 0.25,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.17730712890625,
+        "mean_V": 0.06327584349945906,
+        "characteristic_wavelength": 0.2081601823607603,
+        "perimeter_density": 4.225470095315612,
+        "euler_density": -0.8,
+        "fourfold_anisotropy_A4": 0.2863780923241918
+      },
+      {
+        "regime": "coral",
+        "N": 128,
+        "dt": 0.25,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.1590576171875,
+        "mean_V": 0.058134258383429276,
+        "characteristic_wavelength": 0.17809033389734205,
+        "perimeter_density": 3.8772897482328164,
+        "euler_density": -0.64,
+        "fourfold_anisotropy_A4": 0.40304060423642607
+      },
+      {
+        "regime": "coral",
+        "N": 256,
+        "dt": 0.25,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.29559326171875,
+        "mean_V": 0.100494889005106,
+        "characteristic_wavelength": 0.35460199806226944,
+        "perimeter_density": 6.916700641555136,
+        "euler_density": -0.32,
+        "fourfold_anisotropy_A4": 0.08995505419602899
+      },
+      {
+        "regime": "coral",
+        "N": 256,
+        "dt": 0.25,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.28179931640625,
+        "mean_V": 0.09601715478763453,
+        "characteristic_wavelength": 0.15010903474857312,
+        "perimeter_density": 6.725327706421813,
+        "euler_density": -0.64,
+        "fourfold_anisotropy_A4": 0.009559614840846694
+      },
+      {
+        "regime": "coral",
+        "N": 256,
+        "dt": 0.25,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.2630462646484375,
+        "mean_V": 0.08940448657169052,
+        "characteristic_wavelength": 0.22641913510906708,
+        "perimeter_density": 6.145451758058375,
+        "euler_density": -0.96,
+        "fourfold_anisotropy_A4": 0.10140855166370165
+      },
+      {
+        "regime": "coral",
+        "N": 512,
+        "dt": 0.25,
+        "seed": 101,
+        "status": "completed",
+        "area_fraction": 0.2645225524902344,
+        "mean_V": 0.09019078940094105,
+        "characteristic_wavelength": 0.3526797101691206,
+        "perimeter_density": 6.199945617558633,
+        "euler_density": -0.32,
+        "fourfold_anisotropy_A4": 0.052630792724359866
+      },
+      {
+        "regime": "coral",
+        "N": 512,
+        "dt": 0.25,
+        "seed": 202,
+        "status": "completed",
+        "area_fraction": 0.2626838684082031,
+        "mean_V": 0.089547412063015,
+        "characteristic_wavelength": 0.1863611617329059,
+        "perimeter_density": 6.287280987530664,
+        "euler_density": -0.64,
+        "fourfold_anisotropy_A4": 0.013814004790578515
+      },
+      {
+        "regime": "coral",
+        "N": 512,
+        "dt": 0.25,
+        "seed": 303,
+        "status": "completed",
+        "area_fraction": 0.24629592895507812,
+        "mean_V": 0.08366366227216063,
+        "characteristic_wavelength": 0.1934063963330284,
+        "perimeter_density": 5.790643042432716,
+        "euler_density": -0.96,
+        "fourfold_anisotropy_A4": 0.009665347030277022
+      }
+    ]
+  },
+  "generated_utc": "2026-12-27T15:44:01.038102+00:00",
+  "wall_time_s": 472.77
+}

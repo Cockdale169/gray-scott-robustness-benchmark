@@ -1,0 +1,349 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{float}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\captionsetup{font=small,labelfont=bf}
+\onehalfspacing
+
+\title{\textbf{Numerical Robustness of Pattern Formation in Reaction--Diffusion Systems: A Sensitivity Study of the Gray--Scott Model}}
+
+\author{
+    Chia-Hao Chen\thanks{Corresponding author. Email: \texttt{csf901433@gmail.com}} \\
+    \textit{Independent Researcher}
+}
+
+\date{2026-12-28}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Two-dimensional simulations of the cubic-autocatalytic Gray--Scott reaction--diffusion system readily produce visually plausible spots, labyrinths, and branching structures, yet visual plausibility is frequently conflated with numerical convergence. Here we evaluate how spatial mesh refinement, temporal step size, stencil isotropy, and stochastic initial perturbations affect finite-time front propagation and near-equilibrium pattern formation. Using an independent, unclipped IEEE-754 \texttt{float64} finite-difference solver validated across eight automated numerical and topological checks, we executed a 135-run full-factorial benchmark across three regimes (\textit{spots}, \textit{labyrinth}, \textit{coral}), three resolutions ($128^2, 256^2, 512^2$ at fixed $L=2.5$), three CFL tiers ($\alpha \in \{0.20, 0.50, 0.85\}$), and five seeds at $T=2000$, supplemented by four mechanistic controls ($T=10{,}000$ equilibrium horizon, 5-point versus 9-point isotropic stencils, Euler/RK2/RK4 stability, and fixed-$\Delta t=0.25$ refinement). Because ANOVA residuals violate normality or homoscedasticity in all regimes, primary inference uses Holm-adjusted Kruskal--Wallis and permutation ANOVA tests. At $T=2000$, spatial discretization drives $74.3\%\text{--}78.8\%$ of area-fraction variance across regimes ($p_{\mathrm{Holm}} \le 1.42\times 10^{-5}$, $p_{\mathrm{perm}} = 0.0005$), confirmed as genuinely spatial by fixed-$\Delta t=0.25$ controls. By $T=10{,}000$, however, \textit{coral} transitions from hollow rings into branching dendrites ($2.13\text{--}3.02\times$ expansion) while bulk mean $V$ converges across $N=256$ and $N=512$ within $0.20\%\text{--}1.01\%$, proving that $T=2000$ sensitivity reflects finite-time front-propagation speed rather than equilibrium divergence. In \textit{coral}, a 9-point isotropic stencil reduces 4-fold anisotropy $|A_4|$ by $68.8\%$ at $N=256$, whereas Euler and Heun RK2 suffer an identical $75.6\%$ pre-blow-up collapse at $(N=128, \alpha=0.85)$ avoided by RK4. Across 9,045 run pairs, phase-invariant morphological vectors ($\text{ROC-AUC}=0.9989$) decisively outperform pixel metrics ($0.4652\text{--}0.7278$), demonstrating that rigorous pattern validation requires physical-domain refinement, horizon separation, and integral-geometric descriptors.
+\end{abstract}
+
+\noindent\textbf{Keywords:} reaction--diffusion systems, Gray--Scott model, numerical robustness, spatial discretization, quantitative morphology, Minkowski functionals, power spectral density, computational reproducibility
+
+\section{Introduction}
+
+Spontaneous symmetry breaking in spatially extended chemical and biological systems—where uniform mixtures self-organize into spots, stripes, labyrinths, and branching networks—constitutes a central unifying phenomenon in mathematical biology and nonequilibrium statistical physics \citep{turing1952,cross1993,murray2003,kondo2010}. Since \citet{pearson1993} published a landmark two-dimensional numerical catalog of the cubic-autocatalytic Gray--Scott reaction--diffusion system, explicit finite-difference simulations of coupled nonlinear partial differential equations (PDEs) have become ubiquitous across computational morphogenesis research, nonlinear dynamics benchmarks, and interactive scientific platforms.
+
+Despite widespread adoption, a persistent methodological vulnerability undermines computational studies of pattern formation: \textit{visually plausible patterns can arise from numerically under-resolved, anisotropic, or dispersion-biased discretizations}. Because nonlinear reaction--diffusion PDEs saturate growing modes into finite-amplitude structures, coarse spatial meshes or large explicit time steps near the stability boundary frequently produce recognizable spots or stripes that conceal substantial quantitative bias in front propagation speed, area fraction, interface density, or 4-fold grid pinning. Conversely, in translation- and rotation-invariant domains such as periodic squares, innocuous changes in initial random seeds induce spatial phase shifts that render two statistically identical morphologies completely uncorrelated at the pixel level.
+
+In real-time browser-based simulation environments—including the companion interactive web simulator that motivated this investigation—engineering choices optimized for interactive frame rates (such as single-precision \texttt{Float32Array} buffers, silent concentration clamping to $[0,1]$, automatic sub-stepping, and fixed lattice spacing $\Delta x = 1$) further obscure the boundary between true physical dynamics and numerical stabilization artifacts. Assessing genuine numerical robustness therefore requires an independent, double-precision, unclipped physical-domain solver paired with controlled factorial and mechanistic sensitivity experiments, dual-consistent digital morphology, and nonparametric run-level inference.
+
+In this study, we present \texttt{GrayScott-Bench}, a reproducible computational benchmark of the two-dimensional Gray--Scott system spanning 135 full-factorial simulations at $T=2000$ plus four mechanistic and long-horizon control suites ($T=10{,}000$ near-equilibrium runs, 5-point versus 9-point isotropic stencil anisotropy tests, Euler/RK2/RK4 stability controls, and fixed-$\Delta t=0.25$ spatial refinement). All raw snapshots, processed datasets, source code, validation tests, and statistical outputs are archived for independent third-party reproduction.
+
+\subsection{Research Questions and Falsifiable Hypotheses}
+Our central research question asks: \textit{To what extent are emergent morphologies in the two-dimensional Gray--Scott reaction--diffusion system robust to changes in spatial resolution, temporal integration step size, stencil isotropy, and stochastic initial perturbations across transient and near-equilibrium horizons, and can quantitative spatial-morphological descriptors distinguish genuine pattern stability from numerical discretization artifacts more reliably than visual inspection or pixel-level image similarity alone?}
+
+We formulated four falsifiable hypotheses (each tested against an explicit null hypothesis $H_0$):
+\begin{itemize}
+    \item \textbf{H1 (Discretization Sensitivity):} Varying spatial resolution ($N \in \{128, 256, 512\}$ at fixed $L=2.5$) and CFL-normalized time-step size ($\alpha \in \{0.20, 0.50, 0.85\}$) produces statistically measurable shifts in emergent morphological descriptors across Gray--Scott regimes, with regime-dependent sensitivity.
+    \item \textbf{H2 (Insufficiency of Visual Similarity):} Simulation outputs that retain the same qualitative visual pattern class can nevertheless exhibit statistically significant shifts in quantitative spatial statistics, front propagation speed, or 4-fold grid anisotropy under different discretizations.
+    \item \textbf{H3 (Superiority of Quantitative Morphological Descriptors):} Phase-invariant morphological and spectral descriptors discriminate genuine regime and discretization differences from stochastic seed variability more accurately than pixel-level similarity metrics (RMSE, pixel $r$, SSIM).
+    \item \textbf{H4 (Stochastic Perturbation Invariance):} Independent random initial perturbations produce uncorrelated pixel-level realizations while preserving reproducible distributions of bulk statistical morphological descriptors.
+\end{itemize}
+
+\section{Background and Related Work}
+
+\subsection{Turing Instability Versus the Gray--Scott Model}
+\citet{turing1952} established the theoretical foundation of chemical morphogenesis by demonstrating that a spatially homogeneous equilibrium of two interacting morphogens—stable under well-mixed kinetics—can lose stability to finite-wavenumber spatial perturbations when diffusion is introduced with asymmetric diffusivities. \citet{gierer1972} formalized this principle biologically as local self-enhancement (short-range activation) coupled to long-range inhibition, showing how nonlinear saturation stabilizes linear Turing modes into stationary biological patterns. Subsequent syntheses by \citet{cross1993}, \citet{koch1994}, \citet{murray2003}, and \citet{kondo2010} expanded reaction--diffusion theory across developmental biology and nonequilibrium physics, while \citet{maini2012} emphasized the \textit{robustness problem}: the acute sensitivity of classical Turing mechanisms to kinetic parameters, domain geometry, and initial noise.
+
+It is essential to distinguish Turing's original framework \citep{turing1952} from the Gray--Scott equations. \citet{turing1952} analyzed linearized two-morphogen reaction--diffusion dynamics near supercritical bifurcations where infinitesimal noise destabilizes a homogeneous state. By contrast, \citet{gray1983,gray1984} formulated an isothermal cubic-autocatalytic kinetic scheme ($U + 2V \to 3V$, $V \to P$) in a continuous stirred tank reactor (CSTR), revealing isolas, multistability, and Hopf oscillations. When coupled to Fickian diffusion in two dimensions, \citet{pearson1993} discovered 12 spatiotemporal pattern classes ($\alpha$--$\mu$), including self-replicating spots, labyrinths, and spatiotemporal chaos, while \citet{mazin1996} mapped bistable Turing and wave transitions across the $(F,k)$ phase plane. Experimental observations of interacting chemical fronts and self-replicating spots in ferrocyanide--iodate--sulfite gel reactors by \citet{lee1993,lee1994} confirmed the physical reality of these dynamics. Asymptotic and bifurcation analyses by \citet{doelman1997}, \citet{muratov2002}, and \citet{mcgough2004} further established how localized Gray--Scott pulses and spike autosolitons emerge via subcritical finite-amplitude perturbations and undergo self-replication instabilities.
+
+\subsection{Numerical Discretization, Stability, and Stencil Isotropy}
+Explicit finite-difference integration of parabolic reaction--diffusion PDEs is governed by strict stability bounds \citep{courant1928,leveque2007}. For a standard 5-point 2D Laplacian on a uniform mesh with spacing $\Delta x = L/N$, von Neumann linear stability for pure diffusion requires $\Delta t \le \Delta x^2 / (4 D_{\max})$, implying a fourfold increase in step count for every doubling of spatial resolution. Importantly, both Forward Euler and Heun's 2-stage explicit RK2 share the identical negative real-axis stability interval $z \in [-2, 0]$, whereas classical RK4 extends this interval to $[-2.785, 0]$ \citep{leveque2007}. Near this boundary, nonlinear reaction stiffness can distort or arrest front velocities prior to catastrophic blow-up. Alternative schemes such as implicit--explicit (IMEX) integrators \citep{ruuth1995} and fourth-order exponential time differencing \citep[ETDRK4;][]{cox2002,kassam2005} alleviate explicit diffusion stiffness, while isotropic 9-point stencils reduce 4-fold Cartesian grid anisotropy relative to 5-point stencils \citep{patra2006}. Crucially, evaluating true spatial convergence requires holding the physical domain $L$ and diffusivities $(D_u, D_v)$ fixed while refining $\Delta x = L/N$ \citep{leveque2007}, rather than varying array size $N$ at fixed lattice spacing $\Delta x = 1$.
+
+\subsection{Quantitative Morphology and Similarity Assessment}
+Because periodic reaction--diffusion systems obey continuous translational and rotational symmetries \citep{cross1993}, pixel-wise error metrics (RMSE, pixel Pearson $r$) and windowed perceptual indices such as the Structural Similarity Index Measure \citep[SSIM;][]{wang2004} penalize physically irrelevant phase shifts between stochastic realizations. Phase-invariant characterization instead relies on azimuthally integrated 2D radial shell power spectra $E(k)$, spatial autocorrelation functions $C(r)$, and integral-geometric Minkowski functionals—area fraction, Euclidean perimeter density, and the topological Euler characteristic $\chi$ \citep{mecke1996}. On discrete binary lattices, rigorous stereological estimation requires dual-consistent digital connectivity (e.g., 4-connected foreground with 8-connected background satisfying $\chi_4 = b_0 - b_1$) and multi-directional Cauchy--Crofton perimeter estimators rather than axis-aligned Manhattan edge counts, which systematically overestimate Euclidean boundary length by $+25\%\text{--}27\%$ \citep{legland2007}.
+
+\section{Mathematical Model and Numerical Methods}
+
+\subsection{Governing Equations and Parameter Regimes}
+We investigate the dimensionless two-dimensional Gray--Scott PDEs on a square periodic domain $\Omega = [0, L]^2$ with $L = 2.5$ \citep{gray1983,gray1984,pearson1993}:
+\begin{align}
+    \frac{\partial U}{\partial t} &= D_u \nabla^2 U - U V^2 + F(1 - U), \label{eq:gs_u} \\
+    \frac{\partial V}{\partial t} &= D_v \nabla^2 V + U V^2 - (F + k) V, \label{eq:gs_v}
+\end{align}
+where $U(\mathbf{x}, t)$ denotes the feed substrate concentration, $V(\mathbf{x}, t)$ denotes the autocatalyst concentration, $D_u = 2.0\times 10^{-5}$ and $D_v = 1.0\times 10^{-5}$ ($D_u/D_v = 2$) are Fickian diffusion coefficients matching the physical scaling of \citet{pearson1993}, $F > 0$ is the dimensionless feed rate, and $k > 0$ is the autocatalyst decay (kill) rate.
+
+The spatially homogeneous system described by Equations~(\ref{eq:gs_u})--(\ref{eq:gs_v}) always possesses the linearly stable trivial steady state $(U_0, V_0) = (1, 0)$. When $F \ge 4(F+k)^2$, a saddle-node bifurcation creates two nontrivial steady states $(U_\pm, V_\pm)$ with $U_\pm = \frac{1}{2}\left(1 \pm \sqrt{1 - 4(F+k)^2/F}\right)$ and $V_\pm = \frac{F}{F+k}(1 - U_\pm)$. Table~\ref{tab:params} summarizes the model parameters and literature sources for the three verified pattern regimes studied here.
+
+\begin{table}[H]
+\centering
+\caption{Gray--Scott Model Parameters and Literature Sources}
+\label{tab:params}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Regime & $F$ & $k$ & $D_u, D_v$ & Morphology Class & Primary Literature Source \\
+\midrule
+\texttt{spots} & 0.030 & 0.062 & $2\times 10^{-5},\, 1\times 10^{-5}$ & Self-replicating isolated spots & \citet{pearson1993} \\
+\texttt{labyrinth} & 0.029 & 0.057 & $2\times 10^{-5},\, 1\times 10^{-5}$ & Uniform-width interwoven stripes & \citet{pearson1993} \\
+\texttt{coral} & 0.054 & 0.062 & $2\times 10^{-5},\, 1\times 10^{-5}$ & Expanding rings ($T=2000$) $\to$ dendrites ($T=10^4$) & \citet{pearson1993} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Double-Precision Solver Architecture}
+Read-only source audit of the companion interactive web simulator (\texttt{src/engine/grayScott.ts}) identified four architectural features unsuitable for rigorous PDE convergence benchmarking: (i) silent replacement of non-finite values and per-step concentration clamping to $[0,1]$ (lines 727--730), which conceals numerical overshoots; (ii) fixed lattice spacing $\Delta x = 1$ across grid resizes, conflating mesh refinement with physical domain scaling; (iii) a 9-point stencil (\texttt{0.20} cardinal, \texttt{0.05} diagonal, \texttt{-1.00} center) whose Taylor expansion equals $0.30\,h^2\nabla^2 u$ rather than $h^2\nabla^2 u$; and (iv) \texttt{Float32Array} precision with automatic sub-stepping when $\max(D)\Delta t > 0.24$.
+
+Accordingly, we developed an independent, executable Python 3.13.5 / NumPy 2.5.5 / SciPy 1.18.1 solver (\texttt{source/model.py}, \texttt{source/simulation.py}) operating strictly in IEEE-754 \texttt{float64} with zero-allocation padded-slice array updates and \textit{zero silent clipping}. The spatial Laplacian in Equations~(\ref{eq:gs_u})--(\ref{eq:gs_v}) is discretized on a uniform $N\times N$ grid with spacing $\Delta x = L/N$ using the standard 5-point stencil \citep{pearson1993}, with an isotropic 9-point stencil \citep[weights $4/6$ cardinal, $1/6$ diagonal, $-20/6$ center;][]{patra2006} implemented for stencil-anisotropy controls. Forward Euler time integration serves as the primary factorial integrator, with Heun's RK2 and classical RK4 implemented for temporal convergence and stability-interval controls. At regular checkpoints, the solver explicitly logs \texttt{nan\_detected}, \texttt{inf\_detected}, \texttt{blowup\_detected} ($|U|,|V|>10$), and negative concentration excursions ($<-10^{-12}$).
+
+\subsection{Resolution-Independent Physical Seeding}
+Because $(U,V)=(1,0)$ is linearly stable, pattern initiation requires finite-amplitude perturbations \citep{doelman1997}. To guarantee that $N \in \{128, 256, 512\}$ receive the identical physical initial condition for a given seed, perturbations are defined strictly in physical coordinates $(x,y) \in [0,L)^2$: a deterministic PCG64 generator (\texttt{np.random.default\_rng(seed)}) places 16 circular patches of physical radius $r_0 = 0.08$ (with periodic distance wrapping) at $(U,V)=(0.50,0.25)$ and adds low-amplitude Gaussian noise ($\sigma=0.01$) sampled on a fixed $128\times 128$ master grid and mapped onto $N\times N$ so initial spectral energy is resolution-invariant.
+
+\subsection{Automated Numerical Validation and Reproducibility Verification}
+An automated numerical validation suite (\texttt{source/validation.py}, \texttt{tests/test\_validation.py}) verified eight numerical and topological properties prior to analysis (Table~\ref{tab:validation}). All 8/8 tests passed in \texttt{unittest}. Notably, the unclipped CFL sweep at $N=128$ ($\Delta t_{\max} = \Delta x^2/(4 D_u) = 4.7684$) revealed clean boundedness for $\alpha \in \{0.20, 0.50, 0.85\}$, a pre-blow-up overshoot ($\max U = 1.9139$) at $\alpha = 0.95$, and explicit \texttt{unstable\_blowup} detection at $\alpha \ge 1.05$. The Dirichlet boundary-condition test initializes non-zero $V=0.25$ directly in contact with the domain boundary and verifies active boundary relaxation to $\bar{V}_{\mathrm{edge}} = 0.0171$. Restart verification confirms both bit-exact in-memory \texttt{float64} continuation ($\Delta_{\max} = 0.0$) and explicitly quantifies the minimal restart drift introduced by \texttt{float32} compressed \texttt{.npz} archiving ($\text{RMSE} = 1.67\times 10^{-9}$, $\Delta_{\max} = 7.85\times 10^{-8}$ over $100$ time units).
+
+\begin{table}[H]
+\centering
+\caption{Independent Numerical Validation, Topology, and Reproducibility Audit Results (8/8 Passed)}
+\label{tab:validation}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Validation Check & Verification Criterion & Measured Quantitative Result & Verdict \\
+\midrule
+1. CFL Stability Sweep ($N=128$) & Stable $\alpha\le 0.95$; flagged $\alpha\ge 1.05$ & $\alpha\le 0.85$ in $[0,1]$; $\alpha=0.95$ $\max U=1.914$; $\alpha\ge 1.05$ blowup & PASS \\
+2. Temporal Convergence (vs.\ RK4) & $p_{\mathrm{Euler}}\approx 1.0$, $p_{\mathrm{RK2}}\approx 2.0$ & $\bar{p}_{\mathrm{Euler}} = 1.030$; $\bar{p}_{\mathrm{RK2}} = 2.008$ & PASS \\
+3. Spatial Laplacian ($N=32\text{--}256$) & $O(h^2)$ for 5-pt \& 9-pt stencils & $p_{5\mathrm{pt}}=2.000$; $p_{9\mathrm{pt}}=1.998$; PDE $L^2$ diff $=0.0125$ & PASS \\
+4. Boundary BCs \& Conservation & Drift $<10^{-12}$; Dir.\ contact decay & Periodic/Neumann $2.23\times 10^{-16}$; Dir.\ edge $0.250 \to 0.0171$ & PASS \\
+5. Regime Boundedness ($N=128$) & Unclipped $U,V\in[0,1]$, 0 NaN/Inf & All 3 regimes strictly within $[0,1]$ & PASS \\
+6. Seed \& Restart Determinism & Bit-exact \texttt{f64}; \texttt{.npz} drift $<10^{-5}$ & Seed/f64 restart $\Delta_{\max}=0.0$; \texttt{.npz} f32 RMSE $=1.67\times 10^{-9}$ & PASS \\
+7. Parameter \& ODE Consistency & Reject invalid; residual $<10^{-14}$ & All invalid rejected; 3 steady states, residual $3.47\times 10^{-18}$ & PASS \\
+8. Digital Topology \& Perimeter & $\chi_4 = b_0 - b_1$ on torus; disk $<1.5\%$ & 3/3 pinch/seam cases exact; Cauchy--Crofton disk err $=0.13\%$ & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Design and Control Studies}
+
+Figure~\ref{fig:workflow} illustrates the end-to-end mathematical model, full-factorial matrix, control suites, numerical validation suite, and quantitative analysis pipeline. We executed a balanced $3 \times 3 \times 3 \times 5$ full-factorial design totaling \textbf{135 independent simulations} (Table~\ref{tab:design}) on a fixed physical domain $L=2.5$ with periodic boundary conditions and a unified finite-time horizon of $T_{\mathrm{final}} = 2000.0$ (recording 21 diagnostic checkpoints every $\Delta T = 100.0$). Because the explicit diffusion stability limit scales quadratically as $\Delta t_{\max}(N) = \Delta x(N)^2 / (4 D_u)$ ($\Delta t_{\max} = 4.7684, 1.1921, 0.2980$ for $N=128, 256, 512$), time steps were parameterized as dimensionless CFL fractions $\alpha = \Delta t / \Delta t_{\max}(N) \in \{0.20, 0.50, 0.85\}$, yielding absolute step sizes from $\Delta t = 0.0596$ ($N=512$ fine, 33,554 steps) to $\Delta t = 4.0541$ ($N=128$ coarse, 493 steps).
+
+To resolve horizon confounding, stencil anisotropy, collapse mechanisms, and $N$--$\Delta t$ coupling, we executed four dedicated control suites (\texttt{source/run\_controls.py}, archived in \texttt{data/processed/control\_experiments.json}):
+\begin{itemize}
+    \item \textbf{Control A (Long-Horizon Equilibrium, $T=10{,}000$):} All 3 regimes across $N\in\{128, 256\}$ ($n=3$ seeds) and $N=512$ (seed 101, $\Delta t=0.2533$), comparing $T=2000$ transient states directly against $T=10{,}000$ near-equilibrium states.
+    \item \textbf{Control B (Stencil Isotropy):} \textit{Coral} at $N\in\{128, 256\}$ ($n=5$ seeds, fixed $\Delta t=0.50$, $T=2000$) comparing standard \texttt{5pt} against \texttt{9pt\_isotropic} stencils via 4-fold spectral anisotropy $A_4$.
+    \item \textbf{Control C (Integrator Stability Interval):} \textit{Coral} at $(N=128, \Delta t \in \{4.0541, 4.057\})$ ($n=5$ seeds, $T=2000$) comparing Forward Euler, Heun RK2, and classical RK4.
+    \item \textbf{Control D (Fixed-$\Delta t$ Spatial Refinement):} All 3 regimes across $N\in\{128, 256, 512\}$ ($n=3$ seeds, $T=2000$) at identical fixed $\Delta t = 0.25$, formally de-confounding spatial resolution $N$ from absolute time step $\Delta t$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/main/fig1_model_workflow.png}
+\caption{Mathematical model and computational benchmark workflow. The study couples an independent unclipped \texttt{float64} physical-domain Gray--Scott solver (1) with a 135-run full-factorial matrix plus four mechanistic/long-horizon control suites (2), an 8-test automated numerical and topological validation suite (3), four-family quantitative feature extraction (4), and assumption-checked run-level statistical inference for H1--H4 (5).}
+\label{fig:workflow}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Full-Factorial Experimental Design Matrix ($3 \times 3 \times 3 \times 5 = 135$ Completed Runs)}
+\label{tab:design}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Experimental Factor & Levels & Exact Specification & Purpose \\
+\midrule
+Parameter Regime & 3 & \texttt{spots}, \texttt{labyrinth}, \texttt{coral} & Span distinct topologies \& front steepness \\
+Spatial Resolution $N$ & 3 & $128^2, 256^2, 512^2$ ($\Delta x = 2.5/N$) & True physical-domain mesh refinement \\
+CFL Time-Step Tier $\alpha$ & 3 & \texttt{fine} (0.20), \texttt{medium} (0.50), \texttt{coarse} (0.85) & Temporal accuracy \& pre-blow-up stress \\
+Random Seed & 5 & $\{101, 202, 303, 404, 505\}$ & Independent stochastic realizations \\
+\midrule
+\textbf{Total Factorial Matrix} & \textbf{135} & \textbf{135 / 135 completed (0 NaN/Inf/blowups)} & \textbf{Transient $T=2000$ + 4 Control Suites} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Quantitative Morphology and Statistical Methodology}
+
+\subsection{Phase-Invariant Morphological and Spectral Estimators}
+To eliminate discretization biases in morphological extraction (\texttt{source/morphology.py}), four methodological safeguards are enforced across all snapshots:
+\begin{enumerate}
+    \item \textbf{Intrinsic Shell-Power Wavelength ($\lambda^*$):} In partially filled domains at $T=2000$, low-wavenumber macro-envelope modes ($m \le 4$, $\lambda > L/5 = 0.50$) artificially dominate raw radially averaged $S(k)$ because dividing by shell circumference $2\pi k$ boosts low-$k$ modes. We therefore extract dominant wavenumber $k^*$ and $\lambda^* = 2\pi/k^*$ from interior local maxima of the azimuthally integrated 2D radial shell power $E(k) = \sum_{\|\mathbf{k}\|=m} |\hat{V}(\mathbf{k})|^2$ restricted to intrinsic pattern modes $m \ge 5$, with parabolic sub-bin interpolation and cross-validation against radial autocorrelation $C(r)$.
+    \item \textbf{Dual-Consistent Digital Topology ($\chi_4 = b_0 - b_1$):} Foreground components ($V > 0.15$) are counted with 4-connectivity on the periodic torus, paired with the exact dual-consistent 4-connected cubical Euler characteristic $\chi_4 = V_4 - E_4 + F_4$ (where $V_4$ counts foreground pixels, $E_4$ counts 4-adjacent foreground pairs, and $F_4$ counts $2\times 2$ all-foreground squares; 8-connected background), eliminating diagonal pinch-point mismatches \citep{mecke1996}.
+    \item \textbf{Isotropic 4-Direction Cauchy--Crofton Perimeter:} Raw Manhattan edge counts overestimate Euclidean perimeter by $+25\%$. We compute $P_{\mathrm{CC}} = \frac{\pi}{8}\left[(n_0 + n_{90})\Delta x + (n_{45} + n_{135})\Delta x/\sqrt{2}\right]$ over cardinal and diagonal periodic transitions \citep{legland2007}, achieving $0.13\%$ relative error on a rasterized disk.
+    \item \textbf{Physical-Scale SSIM and 4-Fold Anisotropy ($A_4$):} Windowed SSIM \citep{wang2004} scales its Gaussian kernel width $\sigma_{\mathrm{px}} = \sigma_{\mathrm{phys}}/\Delta x$ to a constant physical scale $\sigma_{\mathrm{phys}} = 0.0293$ domain units ($1.5$ px at $N=128$). Grid-induced 4-fold anisotropy is quantified by $A_4 = \sum P(\mathbf{k})\cos(4\theta_{\mathbf{k}})/\sum P(\mathbf{k})$ across pattern modes $5 \le m \le 30$.
+\end{enumerate}
+
+\subsection{Run-Level Statistical Inference and Discrimination Benchmark}
+All inferential tests (\texttt{source/statistics.py}) are conducted strictly at the independent run level ($n=135$, $n=5$ seeds per factorial cell) to eliminate spatial or temporal pseudo-replication. Prior to factorial inference, two-way ANOVA cell residuals are tested for normality (Shapiro--Wilk) and homoscedasticity (Levene). Because parametric assumptions fail across all three regimes for area fraction $\phi_V$, nonparametric Kruskal--Wallis tests (with Holm--Bonferroni correction across 36 tests) and 2,000-shuffle permutation two-way ANOVAs serve as primary inference, while classical $\eta^2$ is reported strictly as a descriptive variance decomposition. To evaluate H3, all $\binom{135}{2} = 9,045$ pairwise dissimilarities (270 same-cell different-seed pairs, 2,700 same-regime different-discretization pairs, and 6,075 different-regime pairs) are scored via ROC-AUC, Cohen's $d$, and signal-to-noise ratio (SNR).
+
+\section{Results}
+
+\subsection{Execution Integrity and Representative Morphologies ($T=2000$ vs.\ $T=10{,}000$)}
+All 135/135 configured factorial simulations and all control simulations completed cleanly (\texttt{status=completed}) with zero \texttt{NaN}, \texttt{Inf}, blow-up, or negative-concentration excursions. Mean per-run wall-clock times in the factorial matrix scaled from $0.12\text{--}0.62\,\text{s}$ at $N=128$, to $2.48\text{--}12.28\,\text{s}$ at $N=256$, and $197\text{--}1347\,\text{s}$ at $N=512$.
+
+Figure~\ref{fig:morphologies} displays representative high-resolution ($N=512$, seed 101) emergent fields across the three regimes at $T=2000$ (Panels A--C) alongside the mature $T=10{,}000$ \textit{coral} state (Panel D). At $T=2000$ (Table~\ref{tab:morph}), the three regimes occupy distinct regions of morphological and topological space: \textit{spots} forms expanding clusters of isolated circular domains ($\phi_V = 0.1943 \pm 0.0119$, intrinsic $\lambda^* = 0.152 \pm 0.004$, Cauchy--Crofton perimeter density $8.14 \pm 0.55$, strongly positive $\chi_4/L^2 = +24.96 \pm 1.93$); \textit{labyrinth} is already near equilibrium, filling over half the domain with uniform-width channels ($\phi_V = 0.5176 \pm 0.0036$, $\lambda^* = 0.147 \pm 0.001$, perimeter density $14.53 \pm 0.22$, near-zero $\chi_4/L^2 = +0.74 \pm 1.21$); and \textit{coral} at $T=2000$ consists of \textit{transient hollow expanding rings} ($\phi_V = 0.2563 \pm 0.0078$, perimeter density $6.05 \pm 0.20$, $\chi_4/L^2 = -0.48 \pm 0.36$, ring-scale $\lambda^* = 0.281 \pm 0.084$) rather than mature branching dendrites. By $T=10{,}000$ (Figure~\ref{fig:morphologies}D), \textit{coral} fills the domain with mature interwoven branching dendrites ($\phi_V = 0.5917$, intrinsic $\lambda^* = 0.134$, perimeter density $14.85$, strongly negative $\chi_4/L^2 = -7.36$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/main/fig2_representative_morphologies.png}
+\caption{Representative emergent Gray--Scott morphologies at high resolution ($N=512\times 512$, seed 101, $L=2.5$). (A) \textit{Spots} at $T=2000$: expanding clusters of isolated circular spots ($\lambda^*=0.155$, $\chi_4/L^2=+26.7$). (B) \textit{Labyrinth} at $T=2000$: near-equilibrium interwoven channels ($\lambda^*=0.147$, $\chi_4/L^2=-0.5$). (C) \textit{Coral} at $T=2000$: transient hollow expanding rings ($\phi_V=0.264$, $\chi_4/L^2=-0.3$). (D) \textit{Coral} at $T=10{,}000$: mature space-filling branching dendrites ($\phi_V=0.592$, $\lambda^*=0.134$, $\chi_4/L^2=-7.4$). Scale bars denote $0.5$ domain units; perimeter uses 4-direction Cauchy--Crofton estimation.}
+\label{fig:morphologies}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Quantitative Morphological Descriptors at High Resolution ($N=512$, Fine CFL, $T=2000$, Mean $\pm$ SD Across $n=5$ Seeds)}
+\label{tab:morph}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Regime & Area Frac.\ $\phi_V$ & CC Perim.\ Dens. & Intrinsic $\lambda^*$ & Comp.\ $\rho_{\mathrm{cc}}$ & Euler $\chi_4/L^2$ & Mean $V$ \\
+\midrule
+\texttt{spots} & $0.1943 \pm 0.0119$ & $8.14 \pm 0.55$ & $0.152 \pm 0.004$ & $24.96 \pm 1.93$ & $+24.96 \pm 1.93$ & $0.0695 \pm 0.0044$ \\
+\texttt{labyrinth} & $0.5176 \pm 0.0036$ & $14.53 \pm 0.22$ & $0.147 \pm 0.001$ & $2.37 \pm 0.91$ & $+0.74 \pm 1.21$ & $0.1593 \pm 0.0014$ \\
+\texttt{coral} & $0.2563 \pm 0.0078$ & $6.05 \pm 0.20$ & $0.281 \pm 0.084$ & $2.05 \pm 0.18$ & $-0.48 \pm 0.36$ & $0.0873 \pm 0.0027$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Spatial Resolution Sensitivity at $T=2000$}
+Figure~\ref{fig:spatial} reveals pronounced, regime-dependent spatial discretization sensitivity across $N \in \{128, 256, 512\}$ at fixed physical domain $L=2.5$ during the $T=2000$ transient phase. Visually (Figure~\ref{fig:spatial}A), all three resolutions produce patterns belonging to the same nominal qualitative classes, although $N=128$ \textit{coral} exhibits unmistakable 4-fold Cartesian bowtie/square pinning and $N=256$ \textit{coral} displays X-shaped diagonal lobes. Quantitatively (Figure~\ref{fig:spatial}B--C), $N=128$ systematically under-resolves reaction fronts across all three regimes: at medium CFL, mean area fraction increases from $0.1583 \pm 0.0102$ ($N=128$) to $0.1940 \pm 0.0089$ ($N=256$) in \textit{spots}, and from $0.4897 \pm 0.0122$ ($N=128$) to $0.5177 \pm 0.0043$ ($N=256$) in \textit{labyrinth}. Both \textit{spots} and \textit{labyrinth} then converge tightly between $N=256$ and $N=512$ ($0.1945 \pm 0.0121$ and $0.5176 \pm 0.0036$, respectively), with stable intrinsic shell-PSD wavelengths $\lambda^* \approx 0.145\text{--}0.155$ across all resolutions. By contrast, \textit{coral} exhibits non-monotonic transient convergence: area fraction rises sharply from $0.1793 \pm 0.0127$ ($N=128$) to $0.2829 \pm 0.0121$ ($N=256$) before settling at $0.2563 \pm 0.0078$ at $N=512$ (Supplementary Figure S1).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/main/fig3_spatial_resolution_sensitivity.png}
+\caption{Spatial resolution sensitivity at fixed physical domain $L=2.5$ (medium CFL $\alpha=0.50$, $T=2000$). (A) $3\times 3$ visual comparison of \textit{spots}, \textit{labyrinth}, and \textit{coral} across $N \in \{128, 256, 512\}$ (seed 101), revealing 4-fold Cartesian pinning in \textit{coral} at $N=128$ and X-shaped lobes at $N=256$. (B) Transient area fraction $\phi_V$ (mean $\pm$ 95\% bootstrap CI, $n=5$ seeds). (C) Intrinsic shell-PSD wavelength $\lambda^*$ (modes $m \ge 5$) across resolutions.}
+\label{fig:spatial}
+\end{figure}
+
+\subsection{Temporal Integration Sensitivity and Pre-Blow-Up Front Collapse}
+Figure~\ref{fig:temporal} documents a critical pre-blow-up temporal artifact. For \textit{spots} and \textit{labyrinth}, varying the CFL fraction across $\alpha \in \{0.20, 0.50, 0.85\}$ produces negligible change in final area fraction at all three spatial resolutions ($\Delta \phi_V < 0.003$). For \textit{coral}, however, the $(N=128, \alpha=0.85)$ cell ($\Delta t = 4.0541$) suffers a severe \textit{pre-blow-up temporal discretization collapse}: although every run completes cleanly with all concentrations strictly in $[0,1]$ and zero \texttt{NaN}/\texttt{Inf} flags, front propagation is arrested across all five seeds, collapsing mean area fraction from $0.1797 \pm 0.0129$ (\texttt{fine}, $\Delta t=0.954$) and $0.1793 \pm 0.0127$ (\texttt{medium}, $\Delta t=2.384$) down to $0.0439 \pm 0.0024$ (\texttt{coarse}, $\Delta t=4.054$)—a \textbf{75.6\% loss of pattern coverage}. Plotting \textit{coral} area fraction against absolute $\Delta t$ (Figure~\ref{fig:temporal}C) confirms that this collapse is confined entirely to the single $(N=128, \text{coarse})$ cell and disappears completely once $\Delta t \le 2.4$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/main/fig4_temporal_integration_sensitivity.png}
+\caption{Temporal integration sensitivity across CFL tiers at $T=2000$. (A) Visual comparison of \textit{coral} ($F=0.054, k=0.062$, seed 101) showing 75.6\% front collapse at $(N=128, \alpha=0.85, \Delta t=4.054)$ despite zero solver blow-up, contrasted with clean growth at $(N=512, \alpha=0.85, \Delta t=0.253)$. (B) Grouped bar comparison of area fraction across CFL tiers at $N=128$. (C) \textit{Coral} area fraction plotted against absolute $\Delta t$ ($\log_{10}$ scale).}
+\label{fig:temporal}
+\end{figure}
+
+\subsection{Stochastic Initial Perturbation and Seed Variability}
+Figure~\ref{fig:seeds} illustrates the divergence between pixel-level and statistical-morphological similarity across five independent random seeds (\texttt{101}--\texttt{505}) under identical PDE and discretization parameters. Across all 270 within-cell (same regime, resolution, and CFL; different seed) pairs, pixel-level realizations are essentially uncorrelated: mean pixel Pearson $r = 0.0172$, mean physical-scale SSIM $= 0.1315$, and mean pixel RMSE $= 0.1511$ (Figure~\ref{fig:seeds}C). In contrast, bulk integral-geometric densities remain tightly conserved across seeds (Figure~\ref{fig:seeds}B, plotted on an untruncated $\log_{10}$ scale across all six \texttt{MORPH\_FEATURES}): mean within-cell CV across all 27 cells is $3.83\%$ for spatial mean $V$, $3.94\%$ for area fraction $\phi_V$, and $4.06\%$ for Cauchy--Crofton perimeter density.
+
+Extracting $\lambda^*$ from the high-pass radial shell power $E(k)$ ($m \ge 5$) cuts mean within-cell wavelength CV from $28.4\%$ (under the confounded global $S(k)$ peak) down to $10.46\%$ (median CV $2.19\%$, mean $\text{SD} = 0.0257$). Moderate seed variability remains in component density ($15.38\%$) and correlation length $\xi$ ($34.37\%$, driven by cluster envelope spacing in partially filled $T=2000$ domains). Finally, dual-consistent Euler density $\chi_4/L^2$ exhibits high relative CV ($95.77\%$) solely because its cell mean lies near zero in \textit{labyrinth} ($+0.74$) and \textit{coral} ($-0.48$), whereas its absolute dispersion remains small ($\text{mean SD} = 0.99$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/main/fig5_seed_perturbation_analysis.png}
+\caption{Stochastic initial perturbation and random seed analysis (H4). (A) Five independent random seeds (\texttt{101}--\texttt{505}) for \textit{labyrinth} ($N=256$, medium CFL) showing statistically equivalent textures with distinct spatial phases. (B) Untruncated $\log_{10}$-scale mean within-cell CV across all 6 \texttt{MORPH\_FEATURES} (27 cells), displaying both tight bulk conservation ($\phi_V$, perimeter $\le 4.1\%$) and elevated relative CV for correlation length ($34.4\%$) and near-zero-mean Euler density ($95.8\%$, mean $\text{SD}=0.99$). (C) Pixel Pearson $r$ ($0.017$) and SSIM ($0.132$) fail across same-cell seed pairs while normalized radial PSD similarity remains high ($0.823$) and separates different regimes ($0.471$).}
+\label{fig:seeds}
+\end{figure}
+
+\subsection{Long-Horizon Equilibrium and Mechanistic Control Experiments}
+Table~\ref{tab:controls} summarizes the four targeted control experiments executed in \texttt{source/run\_controls.py} to resolve transient horizon confounding, Cartesian stencil anisotropy, the Euler/RK2 collapse mechanism, and $N$--$\Delta t$ coupling:
+\begin{enumerate}
+    \item \textbf{Long-Horizon Equilibrium Control ($T=10{,}000$ vs.\ $T=2000$):} While \textit{labyrinth} is already near stationarity at $T=2000$ (growing only $1.01\text{--}1.03\times$ by $T=10{,}000$), \textit{spots} expands $1.40\text{--}1.55\times$ in area fraction and \textit{coral} expands $2.13\text{--}3.02\times$ as hollow expanding rings fill the domain and mature into dense branching dendrites ($\phi_V = 0.5917$, $\lambda^* = 0.134$, $\chi_4/L^2 = -7.36$ at $N=512$). Crucially, by $T=10{,}000$, spatial mean $V$ agrees between $N=256$ and $N=512$ to within \textbf{0.20\%} (\textit{labyrinth}), \textbf{0.77\%} (\textit{coral}), and \textbf{1.01\%} (\textit{spots}), and between $N=128$ and $N=256$ to within \textbf{0.57\%--2.54\%}. Thus, the large $74\%\text{--}79\%$ spatial variance at $T=2000$ measures \textit{finite-time morphogenetic front-propagation sensitivity}, not equilibrium bulk concentration divergence.
+    \item \textbf{5-Point vs.\ 9-Point Isotropic Stencil Anisotropy (\textit{Coral}, $T=2000$, $\Delta t=0.50$, $n=5$ seeds):} At $N=256$, the 5-point Laplacian induces strong positive 4-fold Cartesian anisotropy ($A_4 = +0.0694 \pm 0.0361$, $|A_4| = 0.0694$), whereas the Patra--Karttunen 9-point isotropic stencil \citep{patra2006} eliminates systematic 4-fold bias ($A_4 = -0.0001 \pm 0.0272$, cutting $|A_4|$ by \textbf{68.8\%} to $0.0217$) and partially mitigates the $N=256$ area overshoot ($\phi_V = 0.2764$ vs.\ $0.2829$). At $N=128$, both stencils retain high 4-fold pinning ($A_4 = +0.338$ vs.\ $+0.352$), showing that coarse-grid bowtie distortion stems primarily from front under-resolution ($\Delta x = 0.0195$) rather than stencil anisotropy alone.
+    \item \textbf{Explicit Integrator Stability Control (\textit{Coral}, $N=128$, $\Delta t \in \{4.0541, 4.057\}$, $n=5$ seeds):} At both $\Delta t = 4.0541$ and $\Delta t = 4.057$, \textit{both} Forward Euler ($\phi_V = 0.0439 \pm 0.0024$) and Heun's 2-stage RK2 ($\phi_V = 0.0439 \pm 0.0023$) suffer the identical 75.6\% front collapse, whereas classical RK4 does \textit{not} collapse ($\phi_V = 0.1799 \pm 0.0127$, matching the fine-step $N=128$ benchmark $0.1797$). Because Forward Euler and Heun RK2 share the exact same negative real-axis linear stability interval $[-2, 0]$ while RK4 extends to $[-2.785, 0]$ \citep{leveque2007}, this proves the collapse is governed by stiff cubic-autocatalytic reaction--diffusion eigenvalues exceeding the $[-2, 0]$ real-axis stability boundary.
+    \item \textbf{Fixed-$\Delta t$ Spatial Refinement Control ($\Delta t = 0.25$ across $N\in\{128, 256, 512\}$, $T=2000$, $n=3$ seeds):} Holding $\Delta t = 0.25$ strictly fixed reproduces the exact spatial curves of the CFL-coupled factorial study: \textit{spots} ($0.1545 \to 0.1902 \to 0.1900$) and \textit{labyrinth} ($0.4890 \to 0.5181 \to 0.5180$) converge by $N=256$, while \textit{coral} exhibits the same non-monotonic overshoot ($0.1740 \to 0.2801 \to 0.2578$). This formally de-confounds spatial resolution $N$ from absolute step size $\Delta t$.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Summary of Dedicated Mechanistic and Long-Horizon Control Experiments (\texttt{control\_experiments.json})}
+\label{tab:controls}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Control Experiment & Condition & Quantitative Finding & Mechanistic Interpretation \\
+\midrule
+A. Equilibrium ($T=10^4$) & \textit{Spots} ($N=128,256,512$) & $\bar{V}=0.1134, 0.1110, 0.1098$ ($1.01\%$ 256 vs.\ 512) & $1.40\text{--}1.55\times$ growth after $T=2000$ \\
+A. Equilibrium ($T=10^4$) & \textit{Labyrinth} ($N=128,256,512$) & $\bar{V}=0.1650, 0.1641, 0.1637$ ($0.20\%$ 256 vs.\ 512) & Already near equilibrium by $T=2000$ \\
+A. Equilibrium ($T=10^4$) & \textit{Coral} ($N=128,256,512$) & $\bar{V}=0.1977, 0.2029, 0.2013$ ($0.77\%$ 256 vs.\ 512) & $2.13\text{--}3.02\times$ growth; rings $\to$ dendrites \\
+B. Stencil Isotropy & \textit{Coral}, $N=256$, $\Delta t=0.5$ & \texttt{5pt} $|A_4|=0.0694 \to$ \texttt{9pt} $0.0217$ ($-68.8\%$) & 9-pt eliminates X-lobe 4-fold bias \\
+C. Integrator Stability & \textit{Coral}, $N=128$, $\Delta t=4.057$ & Euler $0.0439$, RK2 $0.0439$ vs.\ RK4 $0.1799$ & Shared $[-2,0]$ vs.\ $[-2.785,0]$ stability \\
+D. Fixed $\Delta t=0.25$ & \textit{Coral}, $N=128,256,512$ & $\phi_V = 0.1740 \to 0.2801 \to 0.2578$ & De-confounds spatial $N$ from $\Delta t$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Nonparametric Factorial Inference and Metric Discrimination Benchmark}
+Formal assumption diagnostics on two-way ANOVA cell residuals revealed systematic violations of parametric assumptions across all three regimes for area fraction $\phi_V$: Shapiro--Wilk normality failed in \textit{spots} ($W=0.875, p = 1.06\times 10^{-4}$) and \textit{coral} ($W=0.903, p = 7.64\times 10^{-4}$; cell SD ratio $= 5.33\times$), and Levene's homoscedasticity test failed in \textit{labyrinth} ($F=2.82, p = 0.0156$; cell SD ratio $= 3.46\times$). Under our primary nonparametric Kruskal--Wallis (Holm--Bonferroni adjusted) and permutation ANOVA inference (Figure~\ref{fig:convergence}D):
+\begin{itemize}
+    \item \textbf{\textit{Spots}:} Spatial resolution is highly significant ($p_{\mathrm{Holm}} = 1.42\times 10^{-5}$, $p_{\mathrm{perm}} = 0.0005$; descriptive $\eta^2_{\mathrm{Res}} = 0.753$ for $\phi_V$), driven by the $N=128\to 256$ shift ($d = -3.83$) with convergence by $N=256\to 512$ ($d = -0.06$). Temporal CFL effects are null ($\eta^2_{\mathrm{CFL}} = 0.001$, $p_{\mathrm{perm}} = 0.938$).
+    \item \textbf{\textit{Labyrinth}:} Spatial resolution is highly significant ($p_{\mathrm{Holm}} = 1.42\times 10^{-5}$, $p_{\mathrm{perm}} = 0.0005$; descriptive $\eta^2_{\mathrm{Res}} = 0.788$ for $\phi_V$), with $d_{128\text{ vs }256} = -3.37$ and $d_{256\text{ vs }512} = +0.05$. CFL effects are null ($\eta^2_{\mathrm{CFL}} < 0.001$, $p_{\mathrm{perm}} = 0.983$).
+    \item \textbf{\textit{Coral} (Full Matrix vs.\ Outlier Exclusion):} Across all 45 \textit{coral} runs, spatial resolution ($p_{\mathrm{Holm}} = 2.40\times 10^{-7}$, $p_{\mathrm{perm}} = 0.0005$, $\eta^2_{\mathrm{Res}} = 0.743$), CFL ($\eta^2_{\mathrm{CFL}} = 0.081$, $p_{\mathrm{perm}} = 0.0005$), and their interaction ($\eta^2_{\mathrm{int}} = 0.161$) account for $98.5\%$ of $\phi_V$ variance. Crucially, however, \textbf{the entire CFL effect is driven by the single collapsed $(N=128, \text{coarse})$ cell}: excluding $N=128$ (analyzing $N\in\{256, 512\}$, $n=30$) drops \textit{coral} $\eta^2_{\mathrm{CFL}}$ from $0.081$ to \textbf{$2.42\times 10^{-7}$} ($p = 0.99999$, Kruskal $p = 0.996$), and excluding only the single $(N=128, \text{coarse})$ cell ($n=40$) yields non-significant CFL variation (Kruskal $H = 2.393, p = 0.302$).
+\end{itemize}
+
+Across all $\binom{135}{2} = 9,045$ pairwise dissimilarities (Figure~\ref{fig:morphology_comp}D), standardized 6-feature morphological vectors ($[\phi_V, \lambda^*, \xi, \rho_{\mathrm{cc}}, \text{CC perimeter}, \chi_4/L^2]$) achieve near-perfect regime separation ($\text{ROC-AUC} = \mathbf{0.9989}$, $d = +5.11$, SNR $4.99\times$) and radial PSD $L^1$ distance achieves $\text{ROC-AUC} = \mathbf{0.9237}$ ($d = +1.55$, SNR $2.99\times$). In contrast, pixel-level metrics perform substantially worse: pixel RMSE yields $\text{AUC} = 0.7278$ (SNR $1.11\times$), physical-scale $1 - \text{SSIM}$ yields $\text{AUC} = 0.6438$ (SNR $1.06\times$), and $1 - \text{pixel } r$ performs worse than random chance ($\text{AUC} = 0.4652$). For detecting \textit{within-regime discretization shifts} above stochastic seed noise, all three pixel-level metrics fall below chance ($\text{AUC} = 0.4108\text{--}0.4408$), whereas morphological vectors ($\text{AUC} = 0.5697$, SNR $1.35\times$) and radial PSD ($\text{AUC} = 0.5498$, SNR $1.13\times$) retain positive discriminatory power. Hypothesis H3 is decisively supported.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/main/fig6_quantitative_morphology_comparison.png}
+\caption{Quantitative morphological signatures and H3 metric discrimination benchmark. (A) Mean 2D radially averaged PSD $S(k)$ at $N=512$ ($n=5$ seeds). (B) Periodic radial autocorrelation $C(r)$ illustrating oscillatory periodicity in \textit{labyrinth} and long-range envelope correlation in \textit{coral}. (C) Topological phase portrait ($\phi_V$ vs.\ dual-consistent $\chi_4/L^2$) cleanly separating all 135 runs by regime while exposing the $(N=128, \text{coarse})$ \textit{coral} outlier cluster at bottom left. (D) Exact ROC-AUC across all 9,045 run pairs demonstrating decisive superiority of morphological vectors ($\text{AUC}=1.00$) and radial PSD ($\text{AUC}=0.92$) over pixel-level metrics.}
+\label{fig:morphology_comp}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/main/fig7_convergence_robustness.png}
+\caption{Numerical convergence, explicit stability boundary, and factorial variance decomposition. (A) Empirical temporal convergence orders against a fine RK4 reference ($\bar{p}_{\mathrm{Euler}}=1.030$, $\bar{p}_{\mathrm{RK2}}=2.008$). (B) Exact $O(h^2)$ convergence of 5-point and 9-point isotropic discrete Laplacians. (C) Unclipped CFL stability sweep at $N=128$ revealing the $\alpha=0.95$ pre-blow-up overshoot ($\max U=1.91$) and $\alpha\ge 1.05$ blow-up. (D) Two-way ANOVA $\eta^2$ variance decomposition of transient ($T=2000$) area fraction across all three regimes.}
+\label{fig:convergence}
+\end{figure}
+
+\section{Discussion}
+
+Our results resolve a central practical ambiguity in computational morphogenesis: \textit{numerical stability (absence of blow-up) and visual plausibility are necessary but insufficient indicators of numerical accuracy, and finite-time front-propagation sensitivity must be carefully distinguished from equilibrium bulk convergence}.
+
+First, \textit{transient front-propagation sensitivity versus equilibrium convergence}: at $T=2000$, spatial discretization drives $74\%\text{--}79\%$ of area-fraction variance across all three regimes—an effect confirmed to be genuinely spatial by our fixed-$\Delta t = 0.25$ control. However, extending simulations to $T=10{,}000$ reveals that bulk mean concentration $\bar{V}$ converges across $N=256$ and $N=512$ to within $0.20\%\text{--}1.01\%$ (and within $0.57\%\text{--}2.54\%$ for $N=128$ vs.\ $N=256$) even in \textit{coral}, which grows $2.13\text{--}3.02\times$ from hollow rings into mature branching dendrites. Studies evaluating pattern-forming PDEs at finite horizons therefore measure \textit{front-speed discretization error}, which can appear dramatic even when asymptotic bulk concentrations are robust.
+
+Second, \textit{stencil anisotropy and reaction-stiffness collapse mechanisms}: the 5-point Laplacian's 4-fold Cartesian bias ($A_4 = +0.0694$ at $N=256$) drives X-shaped lobe pinning in \textit{coral} and is cut by $68.8\%$ under the 9-point isotropic stencil of \citet{patra2006}. Meanwhile, our Euler vs.\ RK2 vs.\ RK4 control demonstrates that the 75.6\% collapse at $(N=128, \Delta t = 4.054\text{--}4.057)$ occurs identically in Forward Euler and Heun RK2 ($\phi_V = 0.0439$) while vanishing in RK4 ($\phi_V = 0.1799$), directly implicating the shared $[-2,0]$ real-axis stability interval of Euler and Heun RK2 under stiff cubic autocatalysis (versus $[-2.785,0]$ for RK4). Furthermore, outlier-exclusion analysis confirms that this single $(N=128, \text{coarse})$ cell drives the entirety of \textit{coral}'s CFL variance ($\eta^2_{\mathrm{CFL}} = 2.42\times 10^{-7}$ for $N \ge 256$).
+
+Third, \textit{phase-invariant morphological validation}: across 9,045 run pairs, dual-consistent integral geometry (Cauchy--Crofton perimeter, $\chi_4/L^2$) paired with high-pass radial shell spectra $E(k)$ achieves $\text{ROC-AUC} = 0.9989$ for regime separation and outperforms pixel-level metrics ($\text{AUC}=0.41\text{--}0.44$) for detecting discretization shifts above random-seed phase noise.
+
+\section{Limitations}
+
+Following independent audit and verification, four methodological limitations are explicitly acknowledged:
+\begin{enumerate}
+    \item \textbf{Single Fixed Binarization Threshold ($V_{\mathrm{th}} = 0.15$):} Topological descriptors ($\phi_V$, $\rho_{\mathrm{cc}}$, $\chi_4/L^2$) depend on threshold choice. Although Otsu thresholds are logged in \texttt{morphology\_metrics.csv}, full threshold-sweep Minkowski curves \citep{mecke1996} were not analyzed across all 135 runs.
+    \item \textbf{Partial $N=512$ Replication at $T=10{,}000$:} While $N=128$ and $N=256$ long-horizon controls ($T=10{,}000$) used $n=3$ seeds per regime, $N=512$ at $T=10{,}000$ ($\sim 40{,}000$ explicit steps per run) was executed for $n=1$ seed per regime due to compute budget constraints.
+    \item \textbf{Explicit Primary Factorial Integrator:} While RK2, RK4, 9-point isotropic stencils, and fixed-$\Delta t$ controls were executed, IMEX \citep{ruuth1995} and ETDRK4 \citep{cox2002,kassam2005} integrators were not crossed into the 135-run factorial matrix.
+    \item \textbf{Offline Bibliographic Verification:} Because the computational environment lacked outbound network access at build time, live Crossref/OpenAlex API queries were unavailable; all 25 citations were restricted strictly to canonical peer-reviewed works with established DOIs.
+\end{enumerate}
+
+\section{Conclusion}
+
+Through an independently validated, unclipped double-precision implementation, a 135-run full-factorial study at $T=2000$, and four mechanistic and long-horizon ($T=10{,}000$) control suites, we have demonstrated that emergent Gray--Scott pattern formation exhibits pronounced, regime-dependent \textit{finite-time front-propagation sensitivity} ($74\%\text{--}79\%$ of transient area-fraction variance, confirmed by fixed-$\Delta t=0.25$ controls and primary nonparametric inference) even though near-equilibrium bulk concentrations at $T=10{,}000$ converge across $N=256$ and $N=512$ to within $0.20\%\text{--}1.01\%$. In steep-fronted \textit{coral} growth, 9-point isotropic stencils cut 4-fold Cartesian anisotropy by $68.8\%$ at $N=256$, while both Forward Euler and Heun RK2 suffer an identical 75.6\% pre-blow-up collapse at $(N=128, \Delta t = 4.054\text{--}4.057)$ that RK4 avoids via its wider $[-2.785, 0]$ real-axis stability interval. Finally, dual-consistent digital topology, Cauchy--Crofton Euclidean perimeter, and high-pass radial shell-power wavelengths decisively outperform pixel-level image similarity ($\text{ROC-AUC}=0.9989$ vs.\ $0.47\text{--}0.73$). Rigorous computational morphogenesis studies should enforce physical-domain mesh refinement, disable silent clamping during validation, separate transient front-speed checks from equilibrium convergence, and validate patterns using phase-invariant integral-geometric and spectral descriptors across multiple seeds.
+
+\section*{Data Availability}
+All 135 raw compressed factorial snapshots (\texttt{data/raw/*.npz}), representative control snapshots (\texttt{data/controls/*.npz}), experiment configurations (\texttt{experiments/experiment\_config.json}), execution logs (\texttt{experiments/experiment\_log.csv}), processed morphological metrics (\texttt{data/processed/morphology\_metrics.csv}), cell-level summaries (\texttt{data/processed/cell\_summary.csv}), statistical test outputs (\texttt{data/processed/statistical\_summary.json}), control experiment outputs (\texttt{data/processed/control\_experiments.json}), and numerical validation outputs (\texttt{data/processed/validation\_results.json}) are openly archived in the \texttt{GrayScott-Bench} repository (\url{https://github.com/Cockdale169/gray-scott-robustness-benchmark}) and Zenodo archive (\url{https://doi.org/10.5281/zenodo.XXXXXXX}) under a CC-BY-4.0 license.
+
+\section*{Code Availability}
+All Python simulation, control, validation, morphological analysis, statistical testing, figure-generation, and manuscript-build source code (\texttt{model.py}, \texttt{simulation.py}, \texttt{configuration.py}, \texttt{run\_experiments.py}, \texttt{run\_controls.py}, \texttt{validation.py}, \texttt{morphology.py}, \texttt{statistics.py}, \texttt{analysis.py}, \texttt{build\_manuscript.py}) and automated \texttt{unittest} tests (\texttt{tests/test\_validation.py}) are publicly available in \texttt{GrayScott-Bench} (\url{https://github.com/Cockdale169/gray-scott-robustness-benchmark}) under the MIT License, alongside the companion interactive web simulator.
+
+\section*{Author Contributions}
+In accordance with the CRediT (Contributor Roles Taxonomy) standard: \textbf{Chia-Hao Chen}—Conceptualization, Workflow Design, Independent Audit Supervision, Validation Review, Writing – review \& editing, and Final Responsibility for all reported methods, datasets, statistical outputs, and conclusions.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+During the preparation of this work, generative AI coding and writing assistants were used to assist with Python solver implementation, experiment orchestration, statistical scripting, figure generation, and initial manuscript drafting. All generated source code, simulation datasets, statistical outputs, numerical validation tests, and manuscript text were independently audited, verified against executed computational outputs, and approved by the human author (Chia-Hao Chen), who takes full responsibility for the integrity and accuracy of the published work.
+
+\section*{Competing Interests}
+The author declares no competing financial or non-financial interests.
+
+\section*{Funding}
+This research received no external funding from public, commercial, or not-for-profit agencies and was conducted independently.
+
+\bibliographystyle{plainnat}
+\bibliography{../literature/references}
+
+\end{document}

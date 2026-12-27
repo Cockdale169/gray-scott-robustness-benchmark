@@ -1,0 +1,274 @@
+{
+  "generated_utc": "2026-12-27T16:01:46.857531+00:00",
+  "python_version": "3.13.5",
+  "numpy_version": "2.5.5",
+  "total_checks": 8,
+  "passed_checks": 8,
+  "failed_checks": 0,
+  "all_passed": true,
+  "results": {
+    "cfl_stability_sweep": {
+      "passed": true,
+      "N": 128,
+      "stable_regime_clean": true,
+      "unstable_regime_detected_without_clipping": true,
+      "sweep": [
+        {
+          "cfl_fraction": 0.2,
+          "dt": 0.9523809523809523,
+          "status": "completed",
+          "steps_completed": 315,
+          "n_steps": 315,
+          "nan_detected": false,
+          "inf_detected": false,
+          "blowup_detected": false,
+          "neg_u_detected": false,
+          "neg_v_detected": false,
+          "min_U": 0.19584872600838502,
+          "max_U": 1.0,
+          "min_V": 0.0,
+          "max_V": 0.4911354004390402
+        },
+        {
+          "cfl_fraction": 0.5,
+          "dt": 2.380952380952381,
+          "status": "completed",
+          "steps_completed": 126,
+          "n_steps": 126,
+          "nan_detected": false,
+          "inf_detected": false,
+          "blowup_detected": false,
+          "neg_u_detected": false,
+          "neg_v_detected": false,
+          "min_U": 0.18947025913303817,
+          "max_U": 1.0,
+          "min_V": 0.0,
+          "max_V": 0.5093394533185571
+        },
+        {
+          "cfl_fraction": 0.85,
+          "dt": 4.054054054054054,
+          "status": "completed",
+          "steps_completed": 74,
+          "n_steps": 74,
+          "nan_detected": false,
+          "inf_detected": false,
+          "blowup_detected": false,
+          "neg_u_detected": false,
+          "neg_v_detected": false,
+          "min_U": 0.18426063491736078,
+          "max_U": 1.0,
+          "min_V": 0.0,
+          "max_V": 0.5322928299689281
+        },
+        {
+          "cfl_fraction": 0.95,
+          "dt": 4.545454545454546,
+          "status": "completed",
+          "steps_completed": 66,
+          "n_steps": 66,
+          "nan_detected": false,
+          "inf_detected": false,
+          "blowup_detected": false,
+          "neg_u_detected": false,
+          "neg_v_detected": false,
+          "min_U": 0.06435842432960659,
+          "max_U": 1.9139444951226834,
+          "min_V": 0.0,
+          "max_V": 0.5686513772743051
+        },
+        {
+          "cfl_fraction": 1.05,
+          "dt": 5.0,
+          "status": "unstable_blowup",
+          "steps_completed": 30,
+          "n_steps": 60,
+          "nan_detected": false,
+          "inf_detected": false,
+          "blowup_detected": true,
+          "neg_u_detected": true,
+          "neg_v_detected": false,
+          "min_U": -31.17877993023892,
+          "max_U": 32.79121706535183,
+          "min_V": 0.0,
+          "max_V": 0.405198152999059
+        },
+        {
+          "cfl_fraction": 1.25,
+          "dt": 6.0,
+          "status": "unstable_blowup",
+          "steps_completed": 10,
+          "n_steps": 50,
+          "nan_detected": false,
+          "inf_detected": false,
+          "blowup_detected": true,
+          "neg_u_detected": true,
+          "neg_v_detected": true,
+          "min_U": -3.680455143486528e+36,
+          "max_U": 2.6227379737949448e+45,
+          "min_V": -2.6227379737949448e+45,
+          "max_V": 3.680455143486528e+36
+        }
+      ]
+    },
+    "temporal_convergence": {
+      "passed": true,
+      "dts": [
+        2.0,
+        1.0,
+        0.5,
+        0.25
+      ],
+      "euler_l2_errors": [
+        0.0009280954083453692,
+        0.00044824298583148026,
+        0.00022004168115250322,
+        0.00010899458645916928
+      ],
+      "euler_orders": [
+        1.0499921144624136,
+        1.0265041772264316,
+        1.0135203495167504
+      ],
+      "euler_order_mean": 1.0300055470685319,
+      "rk2_l2_errors": [
+        5.37017263477889e-05,
+        1.3300991700449034e-05,
+        3.3074287202149235e-06,
+        8.244708126482203e-07
+      ],
+      "rk2_orders": [
+        2.0134346524827467,
+        2.0077518449226606,
+        2.0041697383360595
+      ],
+      "rk2_order_mean": 2.0084520785804894
+    },
+    "spatial_operator_and_stencils": {
+      "passed": true,
+      "Ns": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "laplacian_l2_errors": {
+        "5pt": [
+          0.020267499227741303,
+          0.005071760479084228,
+          0.0012682456714166537,
+          0.00031708051792401283
+        ],
+        "9pt_isotropic": [
+          0.04043103949243434,
+          0.01013700672863392,
+          0.002536083940668402,
+          0.000634135569103308
+        ]
+      },
+      "laplacian_orders": {
+        "5pt": [
+          1.9986095691723045,
+          1.999652377323852,
+          1.9999130933486462
+        ],
+        "9pt_isotropic": [
+          1.995831582194851,
+          1.9989573114769543,
+          1.9997392913730954
+        ]
+      },
+      "pde_5pt_vs_9pt_l2_diff": 0.012512361750350972,
+      "pde_5pt_vs_9pt_area_diff": 0.0029296875
+    },
+    "boundary_conditions_and_conservation": {
+      "passed": true,
+      "periodic_relative_mass_drift": 2.230731534929441e-16,
+      "neumann_relative_mass_drift": 2.230731534929441e-16,
+      "dirichlet_status": "completed",
+      "dirichlet_edge_initial_V": 0.25,
+      "dirichlet_edge_mean_V": 0.017124360070610925
+    },
+    "boundedness_production_regimes": {
+      "passed": true,
+      "regimes": {
+        "spots": {
+          "status": "completed",
+          "min_U": 0.18928014372919366,
+          "max_U": 1.0,
+          "min_V": 0.0,
+          "max_V": 0.5084592797942132,
+          "neg_u": false,
+          "neg_v": false,
+          "ok": true
+        },
+        "labyrinth": {
+          "status": "completed",
+          "min_U": 0.14933013046418697,
+          "max_U": 1.0,
+          "min_V": 0.0,
+          "max_V": 0.5313703542928556,
+          "neg_u": false,
+          "neg_v": false,
+          "ok": true
+        },
+        "coral": {
+          "status": "completed",
+          "min_U": 0.26923522437935643,
+          "max_U": 1.0,
+          "min_V": 0.0,
+          "max_V": 0.47067570019235194,
+          "neg_u": false,
+          "neg_v": false,
+          "ok": true
+        }
+      }
+    },
+    "reproducibility_seed_and_restart": {
+      "passed": true,
+      "same_seed_max_abs_diff": 0.0,
+      "different_seed_v_rmse": 0.0908398241351221,
+      "restart_max_abs_diff": 0.0,
+      "npz_float32_restart_max_abs_diff": 7.848479177674506e-08,
+      "npz_float32_restart_v_rmse": 1.6686560888840507e-09
+    },
+    "parameter_and_analytical_consistency": {
+      "passed": true,
+      "rejected_invalid_params": true,
+      "n_steady_states_found": 3,
+      "max_steady_state_residual": 3.469446951953614e-18
+    },
+    "digital_topology_and_perimeter": {
+      "passed": true,
+      "topology_cases": [
+        {
+          "case": "diagonal_pinch_2px",
+          "expected_b0": 2,
+          "expected_chi": 2,
+          "got_b0": 2,
+          "got_chi": 2,
+          "ok": true
+        },
+        {
+          "case": "two_diagonal_hollow_rings",
+          "expected_b0": 2,
+          "expected_chi": 0,
+          "got_b0": 2,
+          "got_chi": 0,
+          "ok": true
+        },
+        {
+          "case": "periodic_seam_ring",
+          "expected_b0": 1,
+          "expected_chi": 0,
+          "got_b0": 1,
+          "got_chi": 0,
+          "ok": true
+        }
+      ],
+      "disk_exact_perimeter_density": 0.5026548245743669,
+      "disk_cauchy_crofton_perimeter_density": 0.5019933310020628,
+      "disk_perimeter_relative_error": 0.0013159996481965422
+    }
+  }
+}
