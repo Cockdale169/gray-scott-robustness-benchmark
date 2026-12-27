@@ -7,6 +7,7 @@ This guide provides copy-pasteable metadata and a step-by-step checklist for pub
 ## 1. Copy-Pasteable Zenodo Metadata
 
 - **Title:** `GrayScott-Bench: Numerical Robustness of Pattern Formation in Reaction–Diffusion Systems (Code, Datasets, Figures, and Manuscript)`
+- **DOI:** `10.5281/zenodo.25692861` (`https://doi.org/10.5281/zenodo.25692861`)
 - **Resource Type:** `Dataset` (or `Software` / `Publication -> Preprint` depending on primary deposit target; for a combined code + data + manuscript deposit, `Dataset` or `Software` is standard on Zenodo)
 - **Publication Date:** `2026-12-28`
 - **Version:** `2.0.0`
@@ -49,8 +50,8 @@ This guide provides copy-pasteable metadata and a step-by-step checklist for pub
 3. **Connect Zenodo & Mint DOI:**
    - Option A (GitHub–Zenodo integration): Enable `gray-scott-robustness-benchmark` at https://zenodo.org/account/settings/github/, then publish a GitHub Release tagged `v2.0.0`.
    - Option B (Direct Zenodo upload): Reserve a DOI on Zenodo first, upload the release archive, paste the metadata from Section 1 above, and publish.
-4. **Update Placeholders After Minting DOI:**
-   - Replace `USERNAME` with your GitHub username and `10.5281/zenodo.XXXXXXX` with the minted Zenodo DOI in:
+4. **Update Remaining Repository Placeholders (Zenodo DOI `10.5281/zenodo.25692861` Already Populated):**
+   - Replace `USERNAME` with your GitHub username (the Zenodo DOI `10.5281/zenodo.25692861` / `https://doi.org/10.5281/zenodo.25692861` is already populated) in:
      - `README.md` (badge, links, and BibTeX block)
      - `CITATION.cff` (`repository-code`, `url`, `doi`, `preferred-citation`)
      - `manuscript/research_paper.tex` (`Data Availability` and `Code Availability` sections), then re-run `python3 source/build_manuscript.py` to refresh the PDF and DOCX.

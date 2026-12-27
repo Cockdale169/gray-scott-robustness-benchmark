@@ -1,6 +1,6 @@
 # GrayScott-Bench (`gray-scott-robustness-benchmark`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25692861.svg)](https://doi.org/10.5281/zenodo.25692861)
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 [![Data & Paper License: CC BY 4.0](https://img.shields.io/badge/Data%20%26%20Paper-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 
@@ -9,7 +9,7 @@
 **Correspondence:** [csf901433@gmail.com](mailto:csf901433@gmail.com)  
 **Release Date:** 2026-12-28 | **Version:** 2.0.0  
 **Repository:** `https://github.com/Cockdale169/gray-scott-robustness-benchmark`  
-**Zenodo Archive:** `https://doi.org/10.5281/zenodo.XXXXXXX`
+**Zenodo Archive:** `https://doi.org/10.5281/zenodo.25692861`
 
 ---
 
@@ -163,8 +163,8 @@ If you use `GrayScott-Bench` (code, datasets, figures, or manuscript), please ci
   month        = dec,
   version      = {2.0.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.XXXXXXX},
-  url          = {https://doi.org/10.5281/zenodo.XXXXXXX}
+  doi          = {10.5281/zenodo.25692861},
+  url          = {https://doi.org/10.5281/zenodo.25692861}
 }
 ```
 
