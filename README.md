@@ -1,21 +1,21 @@
 # GrayScott-Bench (`gray-scott-robustness-benchmark`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25692861.svg)](https://doi.org/10.5281/zenodo.25692861)
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 [![Data & Paper License: CC BY 4.0](https://img.shields.io/badge/Data%20%26%20Paper-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 
+> **Transparency Notice:** This is a non-peer-reviewed, AI-assisted open-source computational exercise. Generative AI tools produced most of the code, analysis, figures, and manuscript text; the author has not manually verified the underlying PDE mathematics.
+
 **Paper Title:** *Numerical Robustness of Pattern Formation in Reaction–Diffusion Systems: A Sensitivity Study of the Gray–Scott Model*  
-**Author:** Chia-Hao Chen (Independent Researcher)  
+**Author:** Chia-Hao Chen  
 **Correspondence:** [csf901433@gmail.com](mailto:csf901433@gmail.com)  
 **Release Date:** 2026-12-28 | **Version:** 2.0.0  
-**Repository:** `https://github.com/Cockdale169/gray-scott-robustness-benchmark`  
-**Zenodo Archive:** `https://doi.org/10.5281/zenodo.25692861`
+**Repository:** `https://github.com/Cockdale169/gray-scott-robustness-benchmark`
 
 ---
 
 ## Scientific Summary
 
-Two-dimensional simulations of the cubic-autocatalytic Gray–Scott reaction–diffusion PDEs readily produce visually compelling spots, labyrinths, and dendritic patterns, yet visual plausibility is frequently conflated with numerical convergence. **`GrayScott-Bench`** provides an independently validated, unclipped IEEE-754 `float64` finite-difference benchmark (passing **8/8** automated numerical and topological checks) spanning:
+Two-dimensional simulations of the cubic-autocatalytic Gray–Scott reaction–diffusion PDEs readily produce visually compelling spots, labyrinths, and dendritic patterns, yet visual plausibility is frequently conflated with numerical convergence. **`GrayScott-Bench`** provides an unclipped IEEE-754 `float64` finite-difference benchmark (independent of the companion browser simulator, passing **8/8** automated numerical and topological checks) spanning:
 
 - **135 full-factorial simulations** at $T = 2000$ across 3 regimes (*spots*, *labyrinth*, *coral*), 3 physical-domain resolutions ($128^2, 256^2, 512^2$ at fixed $L = 2.5$), 3 CFL tiers ($\alpha \in \{0.20, 0.50, 0.85\}$), and 5 independent random seeds.
 - **4 mechanistic and long-horizon control suites**: $T = 10{,}000$ near-equilibrium runs, 5-point vs. 9-point isotropic stencil anisotropy controls, Forward Euler / Heun RK2 / classical RK4 stability-interval controls, and fixed-$\Delta t = 0.25$ spatial refinement controls.
@@ -162,9 +162,8 @@ If you use `GrayScott-Bench` (code, datasets, figures, or manuscript), please ci
   year         = {2026},
   month        = dec,
   version      = {2.0.0},
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25692861},
-  url          = {https://doi.org/10.5281/zenodo.25692861}
+  howpublished = {GitHub repository},
+  url          = {https://github.com/Cockdale169/gray-scott-robustness-benchmark}
 }
 ```
 
