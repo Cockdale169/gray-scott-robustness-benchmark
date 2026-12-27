@@ -273,6 +273,7 @@ def _clean_latex_inline(text: str, bib: Dict[str, Dict[str, str]], for_html: boo
     s = _expand_citations(text.strip(), bib)
     s = s.replace(r"\&", "&").replace(r"\%", "%").replace(r"\_", "_")
     s = s.replace(r"\"U", "Ü").replace(r"\"{U}", "Ü").replace(r"\^{e}", "ê")
+    s = s.replace("``", "\u201c").replace("''", "\u201d")
     s = s.replace("---", "—").replace("--", "–")
     s = s.replace(r"\,", " ").replace(r"\ ", " ")
     s = s.replace(r"\LaTeX", "LaTeX")
@@ -326,6 +327,7 @@ def _clean_latex_inline(text: str, bib: Dict[str, Dict[str, str]], for_html: boo
         (r"\tau", "τ"),
         (r"\mu", "μ"),
         (r"\theta", "θ"),
+        (r"\kappa", "κ"),
         (r"\frac{\pi}{8}", "π/8"),
         (r"\pi", "π"),
         (r"\sum", "∑"),
@@ -356,12 +358,12 @@ def _clean_latex_inline(text: str, bib: Dict[str, Dict[str, str]], for_html: boo
     s = s.replace("~", " ")
 
     # Unwrap \mathrm{...} and \text{...} first so nested \textbf{... $V_{\mathrm{th}}$ ...} stays flat
-    for _ in range(2):
+    for _ in range(3):
         s = re.sub(r"\\(?:mathrm|text)\{([^{}]*)\}", r"\1", s)
 
     if for_html:
         s = escape(s)
-        for _ in range(2):
+        for _ in range(3):
             s = re.sub(r"\\textbf\{((?:[^{}]|\{[^{}]*\})*)\}", r"<strong>\1</strong>", s)
             s = re.sub(r"\\textit\{((?:[^{}]|\{[^{}]*\})*)\}", r"<em>\1</em>", s)
             s = re.sub(r"\\texttt\{([^{}]*)\}", r"<code>\1</code>", s)
@@ -369,6 +371,7 @@ def _clean_latex_inline(text: str, bib: Dict[str, Dict[str, str]], for_html: boo
 
         def _fmt_math(m: re.Match) -> str:
             inner = m.group(1)
+            inner = re.sub(r"\\mathbf\{([^{}]*)\}", r'<strong style="font-style:normal">\1</strong>', inner)
             inner = re.sub(r"\^\{([^}]+)\}", r"<sup>\1</sup>", inner)
             inner = re.sub(r"\^([0-9a-zA-Z\*\-\+])", r"<sup>\1</sup>", inner)
             inner = re.sub(r"_\{([^}]+)\}", r"<sub>\1</sub>", inner)
@@ -377,14 +380,33 @@ def _clean_latex_inline(text: str, bib: Dict[str, Dict[str, str]], for_html: boo
             return f'<span class="math">{inner}</span>'
 
         s = re.sub(r"\$([^$]+)\$", _fmt_math, s)
+        s = re.sub(r"\\mathbf\{([^{}]*)\}", r"<strong>\1</strong>", s)
         s = s.replace(r"\noindent", "")
     else:
-        for _ in range(2):
-            s = re.sub(r"\\(?:textbf|textit|texttt|url)\{((?:[^{}]|\{[^{}]*\})*)\}", r"\1", s)
+        for _ in range(3):
+            s = re.sub(r"\\(?:textbf|textit|texttt|mathbf|url)\{((?:[^{}]|\{[^{}]*\})*)\}", r"\1", s)
         s = s.replace("$", "").replace("{", "").replace("}", "").replace(r"\noindent", "")
 
     s = re.sub(r"\s+", " ", s).strip()
     return s
+
+
+def _extract_braced_arg(text: str, cmd: str) -> str:
+    """Extract the balanced-brace argument of a LaTeX command such as \\caption{...}."""
+    m = re.search(rf"\\{cmd}\{{", text)
+    if not m:
+        return ""
+    start = m.end()
+    depth = 1
+    i = start
+    n = len(text)
+    while i < n and depth > 0:
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+        i += 1
+    return text[start : i - 1].strip() if depth == 0 else text[start:].strip()
 
 
 def parse_tex_blocks(tex: str, bib: Dict[str, Dict[str, str]]) -> Dict[str, object]:
@@ -408,8 +430,9 @@ def parse_tex_blocks(tex: str, bib: Dict[str, Dict[str, str]]) -> Dict[str, obje
 
     elements: List[Dict[str, object]] = []
     pos = 0
+    _braced = r"\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}"
     pattern = re.compile(
-        r"(\\section\*?\{[^}]+\}|\\subsection\*?\{[^}]+\}|\\begin\{table\}.*?\\end\{table\}|"
+        rf"(\\section\*?{_braced}|\\subsection\*?{_braced}|\\begin\{{table\}}.*?\\end\{{table\}}|"
         r"\\begin\{figure\}.*?\\end\{figure\}|\\begin\{align\}.*?\\end\{align\}|"
         r"\\begin\{itemize\}.*?\\end\{itemize\}|\\begin\{enumerate\}.*?\\end\{enumerate\}|"
         r"\\bibliographystyle\{[^}]+\}|\\bibliography\{[^}]+\})",
@@ -437,7 +460,7 @@ def parse_tex_blocks(tex: str, bib: Dict[str, Dict[str, str]]) -> Dict[str, obje
         elif tok.startswith(r"\begin{align}"):
             elements.append({"type": "equations"})
         elif tok.startswith(r"\begin{table}"):
-            cap_m = re.search(r"\\caption\{(.*?)\}", tok, re.S)
+            cap_text = _extract_braced_arg(tok, "caption")
             tab_m = re.search(r"\\begin\{tabular\}\{(?:[^{}]|\{[^{}]*\})*\}(.*?)\\end\{tabular\}", tok, re.S)
             rows_raw = tab_m.group(1) if tab_m else ""
             rows_clean = []
@@ -449,16 +472,16 @@ def parse_tex_blocks(tex: str, bib: Dict[str, Dict[str, str]]) -> Dict[str, obje
                 rows_clean.append(cols)
             elements.append({
                 "type": "table",
-                "caption": cap_m.group(1).strip() if cap_m else "",
+                "caption": cap_text,
                 "rows": rows_clean,
             })
         elif tok.startswith(r"\begin{figure}"):
             img_m = re.search(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tok)
-            cap_m = re.search(r"\\caption\{(.*?)\}\s*\\label", tok, re.S)
+            cap_text = _extract_braced_arg(tok, "caption")
             elements.append({
                 "type": "figure",
                 "path": img_m.group(1).strip() if img_m else "",
-                "caption": cap_m.group(1).strip() if cap_m else "",
+                "caption": cap_text,
             })
         elif tok.startswith(r"\begin{itemize}") or tok.startswith(r"\begin{enumerate}"):
             ordered = tok.startswith(r"\begin{enumerate}")
